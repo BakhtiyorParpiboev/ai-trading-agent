@@ -1,0 +1,130 @@
+[
+  {
+    "model": "market.proposal",
+    "pk": "184565ef-c08e-4bb9-8a91-4c87bcdd241d",
+    "fields": {
+      "instrument": "EUR/USD",
+      "setup_timeframe": "15M",
+      "trigger_timeframe": "15M",
+      "direction": "LONG",
+      "proposed_at": "2026-11-13T10:50:00Z",
+      "rule_version": "V2",
+      "confirmation_status": "CONFIRMED",
+      "evidence": {
+        "synthetic": true,
+        "market_condition": "SIDEWAYS",
+        "frozen_range": {"support": "1.07900", "resistance": "1.08060"},
+        "crossed_at": "2026-11-13T10:50:00Z",
+        "breakout_closed_at": "2026-11-13T11:00:00Z",
+        "confirmation_closed_at": "2026-11-13T11:15:00Z"
+      },
+      "expected_path": "Price holds above the frozen resistance and continues higher.",
+      "alternative_path": "A close back inside the range invalidates the breakout.",
+      "entry_price": "1.08100",
+      "stop_loss": "1.07900",
+      "take_profit_1": "1.08200",
+      "take_profit_2": "1.08300",
+      "risk": {"position_units": "10000", "initial_risk_amount": "20.00", "currency": "USD"}
+    }
+  },
+  {
+    "model": "market.proposal",
+    "pk": "84e7efe5-7654-44da-9a5a-d9bbbcf173cb",
+    "fields": {
+      "instrument": "EUR/USD",
+      "setup_timeframe": "1H",
+      "trigger_timeframe": "1H",
+      "direction": "SHORT",
+      "proposed_at": "2026-11-13T13:45:00Z",
+      "rule_version": "V2",
+      "confirmation_status": "FAILED",
+      "evidence": {
+        "synthetic": true,
+        "market_condition": "SIDEWAYS",
+        "frozen_range": {"support": "1.08200", "resistance": "1.08400"},
+        "crossed_at": "2026-11-13T13:45:00Z",
+        "evaluated_close_at": "2026-11-13T14:00:00Z"
+      }
+    }
+  },
+  {
+    "model": "market.decision",
+    "pk": "c01638e0-c829-4d4f-83ce-8d481cb2610c",
+    "fields": {
+      "proposal": "184565ef-c08e-4bb9-8a91-4c87bcdd241d",
+      "action": "WAIT",
+      "decided_at": "2026-11-13T10:51:00Z",
+      "reason": "Price crossed resistance intrabar. Wait for the breakout close and the next 15-minute candle.",
+      "evidence": {"confirmation_status": "UNCONFIRMED"}
+    }
+  },
+  {
+    "model": "market.decision",
+    "pk": "7b0c4fe6-41d4-4eb5-984c-34b1ccb1d442",
+    "fields": {
+      "proposal": "184565ef-c08e-4bb9-8a91-4c87bcdd241d",
+      "action": "TAKE",
+      "decided_at": "2026-11-13T11:16:00Z",
+      "reason": "The next 15-minute candle confirmed the breakout. The demo reviewer approved the entry and exit levels.",
+      "evidence": {"confirmation_status": "CONFIRMED"}
+    }
+  },
+  {
+    "model": "market.decision",
+    "pk": "d2a551ea-865d-4fa9-a356-1befba776a6b",
+    "fields": {
+      "proposal": "84e7efe5-7654-44da-9a5a-d9bbbcf173cb",
+      "action": "PASS",
+      "decided_at": "2026-11-13T14:01:00Z",
+      "reason": "Price crossed support intrabar but closed back inside the range.",
+      "evidence": {"confirmation_status": "FAILED"}
+    }
+  },
+  {
+    "model": "market.fill",
+    "pk": "85d65791-5a65-4c33-b46e-cc8e79d912f1",
+    "fields": {
+      "decision": "7b0c4fe6-41d4-4eb5-984c-34b1ccb1d442",
+      "leg": "ENTRY",
+      "source": "DEMO",
+      "filled_at": "2026-11-13T11:17:00Z",
+      "price": "1.08100",
+      "quantity": "10000",
+      "execution_cost": "0.20",
+      "cost_currency": "USD",
+      "notes": "Synthetic entry for the approved demo proposal."
+    }
+  },
+  {
+    "model": "market.fill",
+    "pk": "3d11236d-ef5e-4216-a20a-4f40d8663611",
+    "fields": {
+      "decision": "7b0c4fe6-41d4-4eb5-984c-34b1ccb1d442",
+      "leg": "EXIT",
+      "source": "DEMO",
+      "filled_at": "2026-11-13T11:48:00Z",
+      "price": "1.08200",
+      "quantity": "5000",
+      "execution_cost": "0.10",
+      "cost_currency": "USD",
+      "realized_r": "0.24",
+      "notes": "TP1. Net R includes half the entry fee and this exit fee."
+    }
+  },
+  {
+    "model": "market.fill",
+    "pk": "39b348cf-9e8f-473e-8af4-94a09891aeed",
+    "fields": {
+      "decision": "7b0c4fe6-41d4-4eb5-984c-34b1ccb1d442",
+      "leg": "EXIT",
+      "source": "DEMO",
+      "filled_at": "2026-11-13T12:36:00Z",
+      "price": "1.08300",
+      "quantity": "5000",
+      "execution_cost": "0.10",
+      "cost_currency": "USD",
+      "realized_r": "0.49",
+      "notes": "TP2. Net R includes half the entry fee and this exit fee."
+    }
+  }
+]

@@ -1,0 +1,356 @@
+"""Gate read-only cTrader bias diagnostics and manual-entry quote preflights."""
+import argparse
+from collections import Counter
+from contextlib import closing
+from dataclasses import asdict, dataclass
+import json
+from pathlib import Path
+import re
+import selectors
+import sqlite3
+import subprocess
+import sys
+import time
+
+from market.bias import MarketBiasV2
+from market.data_validation import (
+    DEFAULTS, Calendar, Candle, ClockReading, MarketDataValidator, Override, Quote, Session,
+    Status, utc_label, utc_ms,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@dataclass(frozen=True)
+class Series:
+    symbol: str
+    timeframe: str
+
+
+def read_config(path, environment):
+    data = json.loads(path.read_text())
+    if data.pop('environment') != environment:
+        raise ValueError('Broker calendar environment does not match the selected endpoint.')
+    calendars = {}
+    for symbol, calendar in data.pop('symbols').items():
+        calendars[symbol] = Calendar(
+            utc_ms(calendar['verified_from']), utc_ms(calendar['verified_until']),
+            tuple(Session(utc_ms(row['open']), utc_ms(row['close']), row['name'])
+                  for row in calendar['sessions']),
+            calendar['alignment_seconds'],
+        )
+    overrides = [Override(**rule) for rule in data.pop('overrides', [])]
+    if data:
+        raise ValueError('Unknown validation configuration field.')
+    return MarketDataValidator(calendars, overrides)
+
+
+class SystemClock:
+    """Use systemd-timesyncd health; read the wall clock anew for every check."""
+
+    def __init__(self):
+        self.refresh_at = 0
+        self.synchronized = False
+        self.offset_ms = None
+
+    def __call__(self):
+        if time.monotonic() >= self.refresh_at:
+            self.synchronized, self.offset_ms = self._health()
+            self.refresh_at = time.monotonic() + 15
+        return ClockReading(time.time_ns() // 1_000_000, self.synchronized, self.offset_ms)
+
+    @staticmethod
+    def _health():
+        def query(*args):
+            return subprocess.run(['timedatectl', *args], cwd=ROOT, capture_output=True,
+                                  text=True, check=True, timeout=2, env={'LC_ALL': 'C.UTF-8'}).stdout
+
+        try:
+            if query('show', '-p', 'NTPSynchronized', '--value').strip() != 'yes':
+                return False, None
+            status = query('timesync-status')
+        except (OSError, subprocess.SubprocessError):
+            return False, None
+        match = re.search(r'^\s*Offset:\s*([+-]?\d+(?:\.\d+)?)\s*(ns|us|µs|μs|ms|s)\s*$', status, re.MULTILINE)
+        if not match or not re.search(r'^\s*Leap:\s*normal\s*$', status, re.MULTILINE):
+            return False, None
+        scale = {'ns': .000001, 'us': .001, 'µs': .001, 'μs': .001, 'ms': 1, 's': 1000}
+        return True, float(match[1]) * scale[match[2]]
+
+
+class CTraderFeed:
+    """Use the existing read-only broker client for all requested series."""
+
+    def __init__(self, environment, symbols):
+        self.cmd = ['node', str(ROOT / 'scripts/ctrader_feed.mjs'), '--validation-stream']
+        if environment == 'demo':
+            self.cmd.append('--demo')
+        for symbol in sorted(set(symbols)):
+            self.cmd.extend(['--symbol', symbol])
+        self.process = None
+
+    def close(self):
+        if self.process is not None:
+            if self.process.poll() is None:
+                self.process.terminate()
+                try:
+                    self.process.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    self.process.kill()
+                    self.process.wait()
+            self.process.stdin.close()
+            self.process.stdout.close()
+            self.process = None
+
+    def read(self, plans):
+        try:
+            if self.process is None or self.process.poll() is not None:
+                self.close()
+                self.process = subprocess.Popen(self.cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                                cwd=ROOT, text=True, encoding='utf-8')
+            self.process.stdin.write(json.dumps(plans) + '\n')
+            self.process.stdin.flush()
+            with selectors.DefaultSelector() as selector:
+                selector.register(self.process.stdout, selectors.EVENT_READ)
+                if not selector.select(timeout=12 * (len(plans) + 4)):
+                    raise TimeoutError
+                records = json.loads(self.process.stdout.readline())
+            result = {Series(row['symbol'], row['timeframe']): row for row in records}
+            if len(result) != len(records) or set(result) != {Series(plan['symbol'], plan['timeframe']) for plan in plans}:
+                raise ValueError('Mismatched response.')
+            return result
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+            self.close()
+            raise ConnectionError('cTrader feed disconnected or returned an invalid response.') from None
+
+
+class ScanLedger:
+    """Atomically claim a trigger once across retries, reconnects, and local processes."""
+
+    def __init__(self, path):
+        self.connection = sqlite3.connect(path)
+        with self.connection:
+            self.connection.execute(
+                'CREATE TABLE IF NOT EXISTS scan_claims ('
+                'stream TEXT, symbol TEXT, timeframe TEXT, candle_open INTEGER, '
+                'PRIMARY KEY (stream, symbol, timeframe, candle_open))'
+            )
+
+    def claim(self, stream, series, opened):
+        with self.connection:
+            row = self.connection.execute('INSERT OR IGNORE INTO scan_claims VALUES (?, ?, ?, ?)',
+                                          (stream, series.symbol, series.timeframe, opened))
+            return row.rowcount == 1
+
+    def close(self):
+        self.connection.close()
+
+
+def result_record(result, retry_count, recovery_ms=None):
+    return {
+        'symbol': result.symbol,
+        'timeframe': result.timeframe,
+        'status': result.status,
+        'evaluated_at': utc_label(result.evaluated_ms),
+        'expected_candle_open': utc_label(result.expected.open_ms if result.expected else None),
+        'expected_candle_close': utc_label(result.expected.close_ms if result.expected else None),
+        'actual_candle_open': utc_label(result.actual_ms),
+        'quote_age_s': result.quote_age_s,
+        'clock_offset_ms': result.clock_offset_ms,
+        'future_data_offset_ms': result.future_offset_ms,
+        'thresholds': asdict(result.thresholds),
+        'reason': result.reason,
+        'retry_count': retry_count,
+        'recovery_timestamp': utc_label(recovery_ms),
+        'observed_candle_delay_ms': result.arrival_delay_ms,
+        'observed_after_grace': (result.arrival_delay_ms > result.thresholds.candle_grace_s * 1000
+                                 if result.arrival_delay_ms is not None else None),
+        'missing_candles': [utc_label(value) for value in result.missing_opens],
+        'duplicate_candles': result.duplicate_count,
+    }
+
+
+@dataclass
+class PollState:
+    marker: tuple | None = None
+    retries: int = 0
+    next_poll_s: float = 0
+    observed_open_ms: int | None = None
+    observed_delay_ms: int | None = None
+
+
+class CTraderGate:
+    def __init__(self, validator, feed, clock, *, lookback):
+        self.validator = validator
+        self.feed = feed
+        self.clock = clock
+        self.lookback = lookback
+
+    def _read(self, batch, *, quote_only=False):
+        now = self.clock().now_ms
+        plans = []
+        for series in batch:
+            symbol, timeframe = series.symbol, series.timeframe
+            calendar = self.validator.calendars.get(symbol)
+            if not (calendar and timeframe in calendar.alignment_seconds
+                    and calendar.verified_from_ms <= now < calendar.verified_until_ms
+                    and calendar.session_at(now)):
+                continue
+            lookback = 1 if quote_only else self.lookback
+            slots = calendar.closed_slots(timeframe, now, lookback)
+            if len(slots) == lookback:
+                plans.append(dict(symbol=symbol, timeframe=timeframe, from_ms=slots[0].open_ms,
+                                  count=lookback + 2, quote_only=quote_only))
+        try:
+            return self.feed.read(plans) if plans else {}, True
+        except ConnectionError:
+            return {}, False
+
+    def _check(self, series, row, connected, *, entry=False, expected_open_ms=None):
+        try:
+            candles = tuple(Candle(**bar) for bar in row.get('candles', ()))
+            quote = Quote(**row['quote']) if row.get('quote') is not None else None
+            error = row.get('error')
+        except (TypeError, ValueError, KeyError):
+            candles, quote, error = (), None, 'Malformed cTrader market data.'
+        return self.validator.validate(
+            series.symbol, series.timeframe, clock=self.clock(), candles=candles, quote=quote,
+            lookback=1 if entry else self.lookback, connected=connected, error=error,
+            entry=entry, expected_open_ms=expected_open_ms)
+
+    def preflight(self, series, expected_open_ms):
+        """Return a current market-data check for a reviewed manual entry."""
+        payload, connected = self._read([series], quote_only=True)
+        return self._check(series, payload.get(series, {}), connected, entry=True,
+                           expected_open_ms=expected_open_ms)
+
+
+class BiasDiagnostics(CTraderGate):
+    def __init__(self, validator, feed, clock, *, series, lookback, ledger, stream,
+                 analyze, emit, monotonic=time.monotonic):
+        super().__init__(validator, feed, clock, lookback=lookback)
+        self.state = {item: PollState() for item in series}
+        self.ledger = ledger
+        self.stream = stream
+        self.analyze = analyze
+        self.emit = emit
+        self.monotonic = monotonic
+        self.metrics = Counter()
+        self.timing_maxima = {}
+
+    def poll(self):
+        now = self.monotonic()
+        due = [series for series, state in self.state.items() if state.next_poll_s <= now]
+        payload, connected = self._read(due)
+        results = []
+        for series in due:
+            state = self.state[series]
+            result = self._check(series, payload.get(series, {}), connected)
+            opened = result.expected.open_ms if result.expected else None
+            reason = None if result.status in (Status.STALE_QUOTE, Status.FUTURE_TIMESTAMP) else result.reason
+            marker = (result.status, reason, opened, bool(result.duplicate_count))
+            old_marker = state.marker
+            if old_marker is None or old_marker[2] != opened:
+                state.retries = 0
+            elif old_marker[0] != Status.VALID:
+                state.retries += 1
+            recovery = result.evaluated_ms if result.valid and old_marker and old_marker[0] != Status.VALID else None
+            if state.observed_open_ms != opened:
+                state.observed_open_ms, state.observed_delay_ms = opened, None
+            if state.observed_delay_ms is None and result.arrival_delay_ms is not None:
+                state.observed_delay_ms = result.arrival_delay_ms
+                if state.observed_delay_ms > result.thresholds.candle_grace_s * 1000:
+                    self.metrics['candles_observed_after_grace'] += 1
+
+            record = result_record(result, state.retries, recovery)
+            if state.observed_delay_ms is not None:
+                record['observed_candle_delay_ms'] = state.observed_delay_ms
+                record['observed_after_grace'] = state.observed_delay_ms > result.thresholds.candle_grace_s * 1000
+            self.metrics[str(result.status)] += 1
+            self.metrics['repeat_candle_rows'] += result.duplicate_count
+            maxima = self.timing_maxima.setdefault(f'{series.symbol}/{series.timeframe}', {})
+            for field in ('observed_candle_delay_ms', 'quote_age_s', 'future_data_offset_ms'):
+                value = record[field]
+                if value is not None:
+                    maxima[field] = max(value, maxima.get(field, value))
+            claimed = result.valid and self.ledger.claim(self.stream, series, opened)
+            if claimed:
+                record['bias_diagnostic'] = self.analyze(result.candles)
+                self.metrics['analyses'] += 1
+            state.marker = marker
+            # A late result is recoverable. Only the claim prevents rerunning analysis.
+            retry = result.thresholds.retry_s
+            if result.status == Status.WAITING_FOR_CANDLE and result.expected and result.missing_opens:
+                until_expired = result.expected.close_ms + result.thresholds.candle_grace_s * 1000 + 1 - result.evaluated_ms
+                retry = min(retry, until_expired / 1000)
+            state.next_poll_s = now + retry
+            if old_marker != marker or claimed:
+                self.emit(record)
+            results.append(result)
+        return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--calendar', required=True, type=Path)
+    parser.add_argument('--symbol', action='append', required=True, help='Exact cTrader broker symbol.')
+    parser.add_argument('--timeframe', action='append', choices=DEFAULTS, required=True)
+    parser.add_argument('--live', action='store_true', help='Use the read-only live endpoint. Defaults to demo.')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--watch', action='store_true')
+    mode.add_argument('--entry-preflight', metavar='REVIEWED_CANDLE_OPEN')
+    parser.add_argument('--state', type=Path, help='Dedicated SQLite claim file. Required for bias diagnostics.')
+    parser.add_argument('--lookback', type=int, default=100)
+    args = parser.parse_args()
+
+    def emit(record):
+        print(json.dumps(record, allow_nan=False), flush=True)
+
+    env = 'live' if args.live else 'demo'
+    series = [Series(symbol, timeframe) for symbol in dict.fromkeys(args.symbol)
+              for timeframe in dict.fromkeys(args.timeframe)]
+    classifier = MarketBiasV2()
+    config = classifier.config
+    minimum = max(config.er_fast + 1, config.er_slow + 1,
+                  config.ema_period + config.slope_period, 2 * config.adx_period)
+    try:
+        validator = read_config(args.calendar, env)
+        with closing(CTraderFeed(env, args.symbol)) as feed:
+            clock = SystemClock()
+            if args.entry_preflight:
+                if len(series) != 1:
+                    parser.error('Entry preflight requires exactly one symbol and timeframe.')
+                expected = utc_ms(args.entry_preflight)
+                # Bootstrap subscriptions on this connection before reading the pair.
+                gate = CTraderGate(validator, feed, clock, lookback=1)
+                outcome = gate.preflight(series[0], expected)
+                if outcome.reason == 'No usable paired bid/ask quote.':
+                    time.sleep(.5)
+                    outcome = gate.preflight(series[0], expected)
+                emit(result_record(outcome, 0))
+                return 0 if outcome.valid else 1
+            if args.state is None:
+                parser.error('Bias diagnostics require --state.')
+            if not minimum <= args.lookback <= 500:
+                parser.error(f'Bias diagnostics require --lookback {minimum}..500.')
+            with closing(ScanLedger(args.state)) as ledger:
+                gate = BiasDiagnostics(validator, feed, clock, series=series, lookback=args.lookback,
+                                       ledger=ledger, stream=f'cTrader/{env}/bias-v2-diagnostic',
+                                       analyze=classifier.classify, emit=emit)
+                results = gate.poll()
+                if not args.watch:
+                    return 0 if results and all(result.valid for result in results) else 1
+                try:
+                    while True:
+                        wait = min(state.next_poll_s for state in gate.state.values()) - time.monotonic()
+                        time.sleep(max(0, wait))
+                        gate.poll()
+                except KeyboardInterrupt:
+                    emit({'metrics': dict(gate.metrics), 'timing_maxima': gate.timing_maxima})
+                    return 0
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:
+        parser.exit(2, f'Validation command failed: {error}\n')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

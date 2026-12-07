@@ -1,0 +1,14 @@
+{
+  "reason": "SL",
+  "px": 179.341,
+  "end": 1763125200,
+  "bars": 20,
+  "reveal": 1763125200,
+  "risk": 999.5401465054028,
+  "cash": -1003.3743587742736,
+  "R": -1.0038359762559572,
+  "pips": -51.4,
+  "reviewer_decision": "Invalid setup \u2014 pass",
+  "reviewer_reason": "Both high anchors belonged to the same candle cluster.",
+  "include_in_v2_performance": false
+}

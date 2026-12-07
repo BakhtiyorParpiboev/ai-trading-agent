@@ -1,0 +1,4 @@
+kind,symbol,timeframe,status,observed_utc_s,server_time_s,open,high,low,close,tick_volume,real_volume,spread_points,bid,ask,point,chart_price_mode
+quote,EURUSD,,symbol_unavailable,1795698085
+quote,XAUUSD,,symbol_unavailable,1795698085
+end,,,ok,1795698085

@@ -1,0 +1,62 @@
+{
+  "id": "V2-HEALTHY-BEARISH-XAU-001",
+  "strategy_version": "V2",
+  "usage": "human_reviewed_development_reference",
+  "source_conversation_id": "6b05b980-756c-83ec-ab44-d08becda98d9",
+  "source_message_id": "bab7586e-2e49-4e43-b399-0a6a93f8298b",
+  "instrument": {"symbol": "XAU/USD", "chart_feed": "OANDA", "quote_currency": "USD"},
+  "trade_mode": "user_reported_real_trade",
+  "review": {
+    "market_condition_label": "Healthy bearish",
+    "status": "reviewed_and_verified_by_user",
+    "production_approval_required": true,
+    "production_approval_recorded": false
+  },
+  "decision_time": {
+    "cutoff_verified": false,
+    "context": {
+      "timeframe": "4H",
+      "bias": "bearish",
+      "setup_direction": "short_only",
+      "macro_alignment": {"label": "aligned with the bearish thesis", "source": "user_report", "independently_verified": false}
+    },
+    "structure": {
+      "timeframe": "1H",
+      "type": "ascending_corrective_channel",
+      "upper_anchors": "Matching higher highs described by the user",
+      "lower_boundary": "Rising support drawn from price structure",
+      "exact_anchor_coordinates_verified": false
+    },
+    "trigger": {
+      "timeframe": "15M",
+      "direction": "short",
+      "description": "User reported entering after a support breakout.",
+      "support_identification": "The rising channel support is the likely trigger boundary based on the position overlay and chart structure.",
+      "support_identification_source": "chart_interpretation",
+      "trigger_candle_close_verified": false
+    },
+    "plan": {
+      "entry": 3618.074,
+      "stop_loss": 3655.384,
+      "take_profit": 3559.744,
+      "price_source": "screenshot_position_overlay",
+      "risk_price_distance": 37.310,
+      "reward_price_distance": 58.330,
+      "planned_gross_reward_to_risk": 1.5634,
+      "stop_rationale": "The user chose a wider instrument-specific structural stop because of the risk of liquidity sweeps in gold."
+    }
+  },
+  "outcome": {
+    "status": "closed",
+    "realized_profit": {"amount": 479, "currency": "USD"},
+    "source": "user_report",
+    "independently_verified": false,
+    "broker_fill_record_available": false,
+    "exit_reason": null
+  },
+  "screenshots": [
+    {"role": "4H_context", "path": "screenshots/image(20261124-162145).png", "decision_cutoff_verified": false},
+    {"role": "1H_corrective_channel", "path": "screenshots/image(20261124-162245).png", "decision_cutoff_verified": false},
+    {"role": "15M_entry_review", "path": "screenshots/image(20261124-162535).png", "shows_post_entry_bars": true, "decision_cutoff_verified": false}
+  ]
+}

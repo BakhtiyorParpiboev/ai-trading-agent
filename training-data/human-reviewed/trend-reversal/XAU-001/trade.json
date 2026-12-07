@@ -1,0 +1,61 @@
+{
+  "id": "V2-BULLISH-REVERSAL-XAU-001",
+  "strategy_version": "V2",
+  "usage": "human_reviewed_held_out_reference",
+  "instrument": {"symbol": "XAU/USD", "chart_feed": "TradingView OANDA", "quote_currency": "USD"},
+  "review": {
+    "market_condition_label": "Bullish trend reversal",
+    "status": "reviewed_by_user",
+    "production_approval_recorded": false,
+    "exclude_from_training_and_rule_tuning": true
+  },
+  "decision_time": {
+    "cutoff_verified": false,
+    "context": {
+      "timeframe": "4H",
+      "source": "user_review",
+      "description": "Price approached resistance out of a broader decline, moved sideways at the zone, then broke above it."
+    },
+    "structure": {
+      "timeframe": "1H",
+      "source": "user_review",
+      "description": "Price filled the Monday weekly opening gap, then bounced. The reviewer treated the filled gap area as support.",
+      "gap_boundaries_verified": false
+    },
+    "trigger": {
+      "timeframe": "15M",
+      "direction": "long",
+      "source": "user_review",
+      "description": "After a bullish move formed local resistance, a large bullish candle broke above that resistance. The reviewer used this break as the entry trigger.",
+      "trigger_candle_close_verified": false,
+      "trigger_candle_time_utc": null
+    },
+    "plan": {
+      "entry": 3594,
+      "entry_status": "confirmed_by_user",
+      "stop_loss": 3550,
+      "stop_rationale": "Below the higher low identified by the reviewer.",
+      "take_profit": 3660,
+      "take_profit_approximate": true,
+      "price_source": "user_report",
+      "reported_reward_to_risk_approximate": 2,
+      "risk_price_distance": 44,
+      "reward_price_distance": 66,
+      "planned_gross_reward_to_risk": 1.5
+    }
+  },
+  "outcome": {
+    "status": "closed",
+    "source": "user_report",
+    "independently_verified": false,
+    "broker_fill_record_available": false,
+    "exit_price": null,
+    "exit_reason": null,
+    "realized_profit": null
+  },
+  "screenshots": [
+    {"role": "4H_resistance_context", "path": "screenshots/4h-resistance.png", "captured_at_seoul": "2026-11-27T18:12+09:00", "decision_cutoff_verified": false},
+    {"role": "1H_weekly_gap_support", "path": "screenshots/1h-weekly-gap.png", "captured_at_seoul": "2026-11-27T18:12+09:00", "decision_cutoff_verified": false},
+    {"role": "15M_entry_structure", "path": "screenshots/15m-entry-structure.png", "captured_at_seoul": "2026-11-27T18:13+09:00", "decision_cutoff_verified": false}
+  ]
+}

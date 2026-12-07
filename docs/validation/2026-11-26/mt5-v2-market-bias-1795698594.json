@@ -1,0 +1,403 @@
+{
+  "capture_complete": true,
+  "quotes": {
+    "EURUSD.sml": {
+      "status": "ok",
+      "bid": "1.09744",
+      "ask": "1.09752",
+      "spread": "0.00008"
+    },
+    "XAUUSD.sml": {
+      "status": "ok",
+      "bid": "3565.305",
+      "ask": "3565.795",
+      "spread": "0.490"
+    },
+    "USDCHF": {
+      "status": "quote_unavailable"
+    }
+  },
+  "bars": {
+    "EURUSD.sml/M15": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-26T12:45:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 1,
+      "recent_gaps_server_clock": [],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "SIDEWAYS",
+        "regime": "RANGING",
+        "indicators": {
+          "signed_er_fast": 0.09240246406572658,
+          "signed_er_slow": 0.05798394290812616,
+          "adx": 14.603021367112767,
+          "plus_di": 25.003308705912062,
+          "minus_di": 15.454301537245088,
+          "ema": 1.0969905422482669,
+          "ema_slope": 8.157891642346371e-05,
+          "price_above_ema": true,
+          "trend_strength": "WEAK"
+        },
+        "reason": "Weak directional efficiency and weak ADX."
+      }
+    },
+    "EURUSD.sml/H1": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-26T12:00:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 5,
+      "recent_gaps_server_clock": [],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "NEUTRAL",
+        "regime": "TRANSITION",
+        "indicators": {
+          "signed_er_fast": -0.008086253369266107,
+          "signed_er_slow": 0.15967153284672167,
+          "adx": 20.46837080267272,
+          "plus_di": 23.204993008624452,
+          "minus_di": 12.42799540740353,
+          "ema": 1.0960808667516915,
+          "ema_slope": 0.00026204758407000206,
+          "price_above_ema": true,
+          "trend_strength": "POTENTIAL"
+        },
+        "reason": "Indicators disagree or confirmation is insufficient."
+      }
+    },
+    "EURUSD.sml/H4": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-26T06:00:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 20,
+      "recent_gaps_server_clock": [],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "SIDEWAYS",
+        "regime": "RANGING",
+        "indicators": {
+          "signed_er_fast": -0.038750375488135445,
+          "signed_er_slow": -0.07730673316708181,
+          "adx": 16.331995581813615,
+          "plus_di": 28.459169110929473,
+          "minus_di": 21.816779443700565,
+          "ema": 1.0985969873576353,
+          "ema_slope": -0.00032292192621108384,
+          "price_above_ema": false,
+          "trend_strength": "WEAK"
+        },
+        "reason": "Weak directional efficiency and weak ADX."
+      }
+    },
+    "EURUSD.sml/D1": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-24T22:00:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 125,
+      "recent_gaps_server_clock": [],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "NEUTRAL",
+        "regime": "TRANSITION",
+        "indicators": {
+          "signed_er_fast": -0.2573252103278234,
+          "signed_er_slow": -0.31505786513221595,
+          "adx": 39.41218225870886,
+          "plus_di": 9.330740490145612,
+          "minus_di": 26.664292538389425,
+          "ema": 1.118516543995525,
+          "ema_slope": -0.005070181208312485,
+          "price_above_ema": false,
+          "trend_strength": "STRONG"
+        },
+        "reason": "Indicators disagree or confirmation is insufficient."
+      }
+    },
+    "USDCHF/M15": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-26T12:45:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 1,
+      "recent_gaps_server_clock": [],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "NEUTRAL",
+        "regime": "TRANSITION",
+        "indicators": {
+          "signed_er_fast": 0.1467764060356648,
+          "signed_er_slow": 0.1952191235059802,
+          "adx": 22.655002141611217,
+          "plus_di": 25.284922244679954,
+          "minus_di": 19.24291135541015,
+          "ema": 0.832867598313765,
+          "ema_slope": 0.00031183234683618277,
+          "price_above_ema": true,
+          "trend_strength": "POTENTIAL"
+        },
+        "reason": "Indicators disagree or confirmation is insufficient."
+      }
+    },
+    "USDCHF/H1": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-26T12:00:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 5,
+      "recent_gaps_server_clock": [],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "NEUTRAL",
+        "regime": "TRANSITION",
+        "indicators": {
+          "signed_er_fast": 0.5994436717663632,
+          "signed_er_slow": -0.25313283208020254,
+          "adx": 27.767241327755908,
+          "plus_di": 22.268527288879245,
+          "minus_di": 14.539504537306465,
+          "ema": 0.834034492760445,
+          "ema_slope": -7.1574284212228e-05,
+          "price_above_ema": false,
+          "trend_strength": "STRONG"
+        },
+        "reason": "Indicators disagree or confirmation is insufficient."
+      }
+    },
+    "USDCHF/H4": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-26T06:00:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 20,
+      "recent_gaps_server_clock": [],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "NEUTRAL",
+        "regime": "TRANSITION",
+        "indicators": {
+          "signed_er_fast": -0.2448494453248793,
+          "signed_er_slow": -0.09938236945536165,
+          "adx": 28.26201325286564,
+          "plus_di": 17.659375633563986,
+          "minus_di": 28.5177150573144,
+          "ema": 0.8364712382903186,
+          "ema_slope": -0.001070354656743322,
+          "price_above_ema": false,
+          "trend_strength": "STRONG"
+        },
+        "reason": "Indicators disagree or confirmation is insufficient."
+      }
+    },
+    "USDCHF/D1": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-24T22:00:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 125,
+      "recent_gaps_server_clock": [],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "NEUTRAL",
+        "regime": "TRANSITION",
+        "indicators": {
+          "signed_er_fast": 0.04457581083240236,
+          "signed_er_slow": 0.03675333284230717,
+          "adx": 21.16880217519624,
+          "plus_di": 19.53005363727714,
+          "minus_di": 23.04921048912313,
+          "ema": 0.8278661741730415,
+          "ema_slope": 0.0022923353092926257,
+          "price_above_ema": true,
+          "trend_strength": "POTENTIAL"
+        },
+        "reason": "Indicators disagree or confirmation is insufficient."
+      }
+    },
+    "XAUUSD.sml/M15": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-26T12:45:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 6,
+      "recent_gaps_server_clock": [
+        [
+          "2026-11-24T23:45:00",
+          "2026-11-25T01:00:00"
+        ],
+        [
+          "2026-11-25T23:45:00",
+          "2026-11-26T01:00:00"
+        ]
+      ],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "SIDEWAYS",
+        "regime": "RANGING",
+        "indicators": {
+          "signed_er_fast": 0.07397512666973374,
+          "signed_er_slow": -0.0075798491479648076,
+          "adx": 12.363003853383615,
+          "plus_di": 18.49997173399214,
+          "minus_di": 21.500121828599525,
+          "ema": 3567.12824168717,
+          "ema_slope": 0.34131143083277493,
+          "price_above_ema": true,
+          "trend_strength": "WEAK"
+        },
+        "reason": "Weak directional efficiency and weak ADX."
+      }
+    },
+    "XAUUSD.sml/H1": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-26T12:00:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 26,
+      "recent_gaps_server_clock": [
+        [
+          "2026-11-24T23:00:00",
+          "2026-11-25T01:00:00"
+        ],
+        [
+          "2026-11-25T23:00:00",
+          "2026-11-26T01:00:00"
+        ]
+      ],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "NEUTRAL",
+        "regime": "TRANSITION",
+        "indicators": {
+          "signed_er_fast": 0.41225608126169544,
+          "signed_er_slow": -0.07599672806592364,
+          "adx": 16.33763373420382,
+          "plus_di": 20.472390439648343,
+          "minus_di": 19.742023476588916,
+          "ema": 3565.4813142802213,
+          "ema_slope": 0.5147619780996138,
+          "price_above_ema": true,
+          "trend_strength": "WEAK"
+        },
+        "reason": "Indicators disagree or confirmation is insufficient."
+      }
+    },
+    "XAUUSD.sml/H4": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-26T06:00:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 20,
+      "recent_gaps_server_clock": [],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "NEUTRAL",
+        "regime": "TRANSITION",
+        "indicators": {
+          "signed_er_fast": -0.05799132009705051,
+          "signed_er_slow": -0.26766429763415045,
+          "adx": 29.775468754737165,
+          "plus_di": 20.381782629609347,
+          "minus_di": 28.937893858472858,
+          "ema": 3673.403489917192,
+          "ema_slope": -23.61380223690776,
+          "price_above_ema": false,
+          "trend_strength": "STRONG"
+        },
+        "reason": "Indicators disagree or confirmation is insufficient."
+      }
+    },
+    "XAUUSD.sml/D1": {
+      "completed_bars": 600,
+      "latest_completed_open_utc": "2026-11-24T22:00:00+00:00",
+      "last_completed_is_previous_slot": true,
+      "current_matches_open_session_grid": true,
+      "invalid_completed_bars": 0,
+      "duplicate_timestamps": 0,
+      "out_of_order_pairs": 0,
+      "off_grid_timestamps": 0,
+      "timestamp_gaps_all_history": 125,
+      "recent_gaps_server_clock": [],
+      "chart_price_mode": "SYMBOL_CHART_MODE_LAST",
+      "bias_status": "available",
+      "v2": {
+        "bias_v2": "BEARISH",
+        "regime": "TRENDING",
+        "indicators": {
+          "signed_er_fast": -0.35336590842779,
+          "signed_er_slow": -0.26730325379953046,
+          "adx": 36.39758504764745,
+          "plus_di": 10.41258178840439,
+          "minus_di": 40.90966772964805,
+          "ema": 3996.7537991580625,
+          "ema_slope": -90.42436111039387,
+          "price_above_ema": false,
+          "trend_strength": "STRONG"
+        },
+        "reason": "Negative efficiency, price below falling EMA and confirmed ADX."
+      }
+    }
+  },
+  "evaluated_utc": "2026-11-26T13:10:24+00:00",
+  "mode": "captured_snapshot",
+  "status": "available"
+}

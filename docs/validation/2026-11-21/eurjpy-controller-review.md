@@ -1,0 +1,13 @@
+# TradingView controller review
+21 November 2026 · EUR/JPY desktop backtest
+
+| Priority | Finding | Proposed update and acceptance check |
+| --- | --- | --- |
+| High | The desktop control connection trusts the address supplied in configuration and the debugger socket returned by discovery. The default is local. An incorrect configuration could connect the agent to a different browser. | Restrict discovery to a loopback HTTP origin, disallow redirects, and require the advertised socket to use that same local host and port. Verify both discovery and connection reject an unexpected address. |
+| High | Chart selection checks the hostname, prefers the first URL containing a chart-like substring, and falls back to the first TradingView page. Multi-tab sessions can bind actions to the wrong page. | Match an HTTPS chart pathname exactly, require a unique chart or an explicit target ID, and verify the target again immediately before mutation. |
+| Medium | Drawing tools use the index of a visible canvas across the layout. A layout change between clicks could send an anchor to the wrong pane. | Bind both clicks to one chart and price pane. Verify symbol, interval and pane geometry before both points. Read back the drawing coordinates or mark the drawing unverified. |
+| Medium | The stock symbol search missed the visible search field in the connected desktop. Its locator expected a searchbox role while the open dialog exposed a search data attribute. | Scope both locator variants to the symbol dialog, insist on a unique exchange-qualified result and verify the feed and interval after selection. Test against both desktop variants. |
+| Medium | The date dialog accepted a historical window while the fixed price scale hid the case candles. A successful screenshot alone gave a misleading chart. | Add a named historical capture command with date readback, active-pane autoscaling and a visible-candle check. Save symbol, interval, timezone and range alongside each image. |
+| Medium | Recovery can capture a full window and the screenshot writer can overwrite earlier evidence with the same filename. | Clip diagnostics to the intended pane, exclude sensitive overlays, use unique case IDs and exclusive creation, and preserve a hash alongside the immutable initial decision. |
+
+The npm production dependency audit reported zero known advisories for the locked installation, including ws 8.21.3. The endpoint, targeting and evidence-handling findings come from source inspection. The search and price-scale failures were observed during this replay. These updates are recommendations. The installed controller source was left unchanged.
