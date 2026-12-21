@@ -21,6 +21,7 @@ For the MT5 demo pilot, test terminal connection, synchronized series, and the l
 | FQ-04 | Inconsistent prices | Reject missing, non-finite, or non-positive required prices and OHLC values whose low/high do not contain open and close. Check crossed bid/ask only on comparable quote observations. Do not reject a price move solely for being large without an agreed rule. |
 | FQ-05 | Restart recovery | Begin blocked. Restore committed state, reconcile the required lookback with the source, and rerun checks. Being connected or having a checkpoint does not prove that required data is usable. |
 | FQ-06 | Scan gating | Block affected scans if any required input is invalid, missing, stale, or unverified. Report the reason and affected series. Data-quality failures must not look like successful scans with no setups. |
+| FQ-V2-07 | Quote age during candle review | Show the assessment of valid completed candles when only the quote is stale. Keep the stale status visible and require a fresh quote at entry preflight. [Local verification](validation/2026-12-19/fq-v2-07-stale-quote.md) |
 
 For each result, record the mode (synthetic, replay, or live), evaluation time, affected series, failed check, and available evidence. Distinguish a flag that leaves a usable input (for example, a safely discarded retry) from a failure that invalidates a required input.
 

@@ -1,0 +1,23 @@
+{
+  "symbol": "EURUSD",
+  "feed_id": "spotware-demo",
+  "session": "London",
+  "context_limits": {
+    "H4": {
+      "candle_grace_s": 30,
+      "scan_quote_age_s": 15,
+      "retry_s": 5,
+      "execution_quote_age_s": 3,
+      "future_tolerance_s": 1,
+      "missing_history_tolerance": 0
+    },
+    "D1": {
+      "candle_grace_s": 30,
+      "scan_quote_age_s": 15,
+      "retry_s": 5,
+      "execution_quote_age_s": 3,
+      "future_tolerance_s": 1,
+      "missing_history_tolerance": 0
+    }
+  }
+}

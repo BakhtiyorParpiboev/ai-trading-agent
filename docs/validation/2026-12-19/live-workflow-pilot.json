@@ -1,0 +1,215 @@
+{
+  "simulated_volume_review": {
+    "setup_id": "bdf791ea-6f44-5892-b873-ebe81460b49c",
+    "evaluated_utc": "2026-09-01T00:00:00+00:00",
+    "entry_authorized": false,
+    "status": "DATA_BLOCKED",
+    "failures": {
+      "H4": {
+        "status": "INVALID_MARKET_DATA",
+        "reason": "Invalid completed candle prices or tick volume.",
+        "missing_opens": []
+      },
+      "D1": {
+        "status": "INVALID_MARKET_DATA",
+        "reason": "Invalid completed candle prices or tick volume.",
+        "missing_opens": []
+      }
+    },
+    "volume_evidence": [
+      {
+        "status": "VOLUME UNVERIFIED",
+        "feed": "cTrader/demo/fixture",
+        "symbol": "EURUSD",
+        "timeframe": "H4",
+        "field": "tick_volume",
+        "volume_type": "provider tick activity",
+        "required": true,
+        "evaluated_utc": "2026-09-01T00:00:00+00:00",
+        "candles": [
+          {
+            "open_utc": "2026-08-31T20:00:00+00:00",
+            "close_utc": "2026-09-01T00:00:00+00:00",
+            "reason": "MISSING_TICK_VOLUME",
+            "reported_value": null
+          }
+        ],
+        "review_action": "Verify volume on the same feed and re-run the data check."
+      },
+      {
+        "status": "VOLUME UNVERIFIED",
+        "feed": "cTrader/demo/fixture",
+        "symbol": "EURUSD",
+        "timeframe": "D1",
+        "field": "tick_volume",
+        "volume_type": "provider tick activity",
+        "required": true,
+        "evaluated_utc": "2026-09-01T00:00:00+00:00",
+        "candles": [
+          {
+            "open_utc": "2026-08-31T00:00:00+00:00",
+            "close_utc": "2026-09-01T00:00:00+00:00",
+            "reason": "INVALID_TICK_VOLUME",
+            "reported_value": 0
+          }
+        ],
+        "review_action": "Verify volume on the same feed and re-run the data check."
+      }
+    ]
+  },
+  "spotware_demo_history": [
+    {
+      "symbol": "EURUSD",
+      "timeframe": "H4",
+      "checked_at": "2026-12-19T05:07:26.783000+00:00",
+      "bars": [
+        {
+          "open_utc": "2026-12-18T02:00:00+00:00",
+          "tick_volume": 11889
+        },
+        {
+          "open_utc": "2026-12-18T06:00:00+00:00",
+          "tick_volume": 22365
+        },
+        {
+          "open_utc": "2026-12-18T10:00:00+00:00",
+          "tick_volume": 19772
+        },
+        {
+          "open_utc": "2026-12-18T14:00:00+00:00",
+          "tick_volume": 26073
+        },
+        {
+          "open_utc": "2026-12-18T18:00:00+00:00",
+          "tick_volume": 10217
+        }
+      ]
+    },
+    {
+      "symbol": "EURUSD",
+      "timeframe": "D1",
+      "checked_at": "2026-12-19T05:07:27.342000+00:00",
+      "bars": [
+        {
+          "open_utc": "2026-12-13T22:00:00+00:00",
+          "tick_volume": 100277
+        },
+        {
+          "open_utc": "2026-12-14T22:00:00+00:00",
+          "tick_volume": 103917
+        },
+        {
+          "open_utc": "2026-12-15T22:00:00+00:00",
+          "tick_volume": 109528
+        },
+        {
+          "open_utc": "2026-12-16T22:00:00+00:00",
+          "tick_volume": 110135
+        },
+        {
+          "open_utc": "2026-12-17T22:00:00+00:00",
+          "tick_volume": 99714
+        }
+      ]
+    },
+    {
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "checked_at": "2026-12-19T05:07:27.884000+00:00",
+      "bars": [
+        {
+          "open_utc": "2026-12-18T02:00:00+00:00",
+          "tick_volume": 52098
+        },
+        {
+          "open_utc": "2026-12-18T06:00:00+00:00",
+          "tick_volume": 55150
+        },
+        {
+          "open_utc": "2026-12-18T10:00:00+00:00",
+          "tick_volume": 52884
+        },
+        {
+          "open_utc": "2026-12-18T14:00:00+00:00",
+          "tick_volume": 67612
+        },
+        {
+          "open_utc": "2026-12-18T18:00:00+00:00",
+          "tick_volume": 44024
+        }
+      ]
+    },
+    {
+      "symbol": "XAUUSD",
+      "timeframe": "D1",
+      "checked_at": "2026-12-19T05:07:28.433000+00:00",
+      "bars": [
+        {
+          "open_utc": "2026-12-13T22:00:00+00:00",
+          "tick_volume": 346397
+        },
+        {
+          "open_utc": "2026-12-14T22:00:00+00:00",
+          "tick_volume": 335579
+        },
+        {
+          "open_utc": "2026-12-15T22:00:00+00:00",
+          "tick_volume": 340965
+        },
+        {
+          "open_utc": "2026-12-16T22:00:00+00:00",
+          "tick_volume": 325650
+        },
+        {
+          "open_utc": "2026-12-17T22:00:00+00:00",
+          "tick_volume": 309095
+        }
+      ]
+    }
+  ],
+  "publisher_reference_simulation": {
+    "status": "NEWS BLOCKED",
+    "checked_at": "2026-12-30T16:00:00+00:00",
+    "window_end": "2026-12-31T00:00:00+00:00",
+    "version": "publisher-reference-fed-minutes",
+    "coverage": {},
+    "unverified": [
+      "CORE_CPI",
+      "CORE_PCE",
+      "CPI",
+      "ECB_DECISION",
+      "FED_PRESS_CONFERENCE",
+      "FOMC_DECISION",
+      "FOMC_MINUTES",
+      "FOMC_PROJECTIONS",
+      "GDP_ADVANCE",
+      "INITIAL_JOBLESS_CLAIMS",
+      "MAJOR_FED_CHAIR_SPEECH",
+      "NFP"
+    ],
+    "events": [
+      {
+        "id": "fed-minutes-2026-12",
+        "kind": "FOMC_MINUTES",
+        "source": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+        "version": "publisher-reference-fed-minutes",
+        "scheduled_utc": "2026-12-30T19:00:00+00:00",
+        "scheduled_seoul": "2026-12-31T04:00:00+09:00",
+        "remaining_s": 10800.0
+      }
+    ],
+    "blocking": [
+      {
+        "id": "fed-minutes-2026-12",
+        "kind": "FOMC_MINUTES",
+        "source": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+        "version": "publisher-reference-fed-minutes",
+        "scheduled_utc": "2026-12-30T19:00:00+00:00",
+        "scheduled_seoul": "2026-12-31T04:00:00+09:00",
+        "remaining_s": 10800.0
+      }
+    ],
+    "release_review": [],
+    "verified_at": "2026-12-30T16:00:00+00:00"
+  }
+}

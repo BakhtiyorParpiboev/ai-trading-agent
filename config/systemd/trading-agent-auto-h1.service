@@ -1,0 +1,9 @@
+[Unit]
+Description=Four-symbol H1 and M15 read-only demo scan
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Documents/ChatGPT/AI TRADING AGENT
+Environment="PATH=%h/.nvm/versions/node/v24.14.0/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart="%h/Documents/ChatGPT/AI TRADING AGENT/.venv/bin/python" manage.py auto_h1 --telegram
+TimeoutStartSec=4min

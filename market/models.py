@@ -3,6 +3,16 @@ import uuid
 from django.db import models
 from django.utils import timezone
 
+
+class Instrument(models.Model):
+    """Trading watchlist, independent of price history and scanner eligibility."""
+
+    symbol = models.CharField(max_length=16, primary_key=True)
+
+    def __str__(self):
+        return self.symbol
+
+
 class Candle(models.Model):
     class Timeframe(models.TextChoices):
         M15 = '15M', '15 minutes'
@@ -66,6 +76,7 @@ class Proposal(models.Model):
         PENDING = 'PENDING', 'Pending confirmation'
         CONFIRMED = 'CONFIRMED', 'Confirmed'
         FAILED = 'FAILED', 'Failed'
+        EXPIRED = 'EXPIRED', 'Expired'
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     instrument = models.CharField(max_length=16)
@@ -143,4 +154,60 @@ class Fill(models.Model):
                 ),
                 name='fill_cost_and_currency_together',
             ),
+        ]
+
+
+class ReplaySetup(models.Model):
+    """One sequential replay stream per instrument, setup and experiment."""
+    id = models.UUIDField(primary_key=True, editable=False)
+    active_range = models.CharField(max_length=64, unique=True, null=True)
+    frozen = models.JSONField()
+    state = models.CharField(max_length=16, default='ARMED')
+    last_ms = models.BigIntegerField()
+    attempts = models.PositiveIntegerField(default=0)
+    inside = models.PositiveIntegerField(default=0)
+    proposal = models.ForeignKey(Proposal, null=True, on_delete=models.PROTECT)
+    last_result = models.JSONField(default=dict)
+
+
+class PositionMonitor(models.Model):
+    """Frozen exit levels and the persisted monitoring handoff for a manual entry."""
+
+    decision = models.OneToOneField(Decision, primary_key=True, on_delete=models.PROTECT)
+    levels = models.JSONField()
+    touches = models.JSONField(default=dict)
+    status = models.CharField(max_length=16, default="TRACKING")
+    last_healthy_ms = models.BigIntegerField(null=True)
+    last_check_ms = models.BigIntegerField(null=True)
+    handoff_ms = models.BigIntegerField(null=True)
+    handoff_reason = models.CharField(max_length=80, blank=True)
+
+
+class SetupNotification(models.Model):
+    """One persisted inbox message per stage of a setup review."""
+
+    class Stage(models.TextChoices):
+        INITIAL = "INITIAL", "Initial"
+        REMINDER = "REMINDER", "Reminder"
+        FINAL = "FINAL", "Final"
+
+    class Status(models.TextChoices):
+        PENDING = "PENDING", "Pending"
+        PUBLISHED = "PUBLISHED", "Published to inbox"
+        CANCELLED = "CANCELLED", "Cancelled"
+
+    proposal = models.ForeignKey(Proposal, on_delete=models.PROTECT, related_name="setup_notifications")
+    stage = models.CharField(max_length=8, choices=Stage.choices)
+    due_at = models.DateTimeField()
+    status = models.CharField(max_length=9, choices=Status.choices, default=Status.PENDING)
+    published_at = models.DateTimeField(null=True)
+    cancellation_reason = models.CharField(max_length=32, blank=True)
+
+    class Meta:
+        ordering = ["due_at", "id"]
+        constraints = [
+            models.UniqueConstraint(fields=["proposal", "stage"], name="unique_setup_notice_stage"),
+        ]
+        indexes = [
+            models.Index(fields=["status", "due_at"], name="setup_notice_due_idx"),
         ]

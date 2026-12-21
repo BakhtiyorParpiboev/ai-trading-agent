@@ -1,14 +1,16 @@
 """Deterministic admission rules for read-only cTrader market data."""
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from enum import StrEnum
 from math import isfinite
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from market.bias import validated as validate_ohlc
 from scripts.quote_freshness import FreshnessPolicy, evaluate_quote_freshness
 
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
-DURATION_MS = {'M5': 300_000, 'M15': 900_000, 'H1': 3_600_000}
+DURATION_MS = {'M5': 300_000, 'M15': 900_000, 'H1': 3_600_000,
+               'H4': 14_400_000, 'D1': 86_400_000}
 
 
 def utc_ms(value):
@@ -100,6 +102,7 @@ class Calendar:
     verified_until_ms: int
     sessions: tuple[Session, ...]
     alignment_seconds: dict
+    alignment_timezones: dict = field(default_factory=dict)
 
     def __post_init__(self):
         if self.verified_from_ms >= self.verified_until_ms:
@@ -114,6 +117,13 @@ class Calendar:
         for timeframe, seconds in self.alignment_seconds.items():
             if timeframe not in DURATION_MS or type(seconds) is not int or not 0 <= seconds * 1000 < DURATION_MS[timeframe]:
                 raise ValueError('Invalid timeframe alignment.')
+        for timeframe, name in self.alignment_timezones.items():
+            if timeframe not in ("H4", "D1") or timeframe not in self.alignment_seconds:
+                raise ValueError('Timezone alignment needs an H4 or D1 offset.')
+            try:
+                ZoneInfo(name)
+            except (ZoneInfoNotFoundError, TypeError, ValueError) as exc:
+                raise ValueError('Invalid timeframe alignment timezone.') from exc
 
     def session_at(self, now_ms):
         return next((session for session in self.sessions if session.open_ms <= now_ms < session.close_ms), None)
@@ -121,15 +131,39 @@ class Calendar:
     def closed_slots(self, timeframe, now_ms, lookback):
         duration = DURATION_MS[timeframe]
         offset = self.alignment_seconds[timeframe] * 1000
+        name = self.alignment_timezones.get(timeframe)
+        zone = ZoneInfo(name) if name else None
+
+        def boundaries(ms):
+            local = (EPOCH + timedelta(milliseconds=ms)).astimezone(zone)
+            wall = (local.replace(tzinfo=timezone.utc) - EPOCH) // timedelta(milliseconds=1)
+            aligned = (wall - offset) // duration * duration + offset
+            result = set()
+            # Evaluate both folds and discard nonexistent local boundaries.
+            for delta in (-2, -1, 0, 1, 2):
+                candidate = (EPOCH + timedelta(milliseconds=aligned + delta * duration)).replace(tzinfo=None)
+                for fold in (0, 1):
+                    aware = candidate.replace(tzinfo=zone, fold=fold)
+                    utc = aware.astimezone(timezone.utc)
+                    if utc.astimezone(zone).replace(tzinfo=None) == candidate:
+                        result.add((utc - EPOCH) // timedelta(milliseconds=1))
+            return result
 
         def grid(ms):
+            if zone is not None:
+                return max(value for value in boundaries(ms) if value <= ms)
             return (ms - offset) // duration * duration + offset
+
+        def next_boundary(ms):
+            if zone is not None:
+                return min(value for value in boundaries(ms) if value > ms)
+            return grid(ms) + duration
 
         slots = []
         last_open = None
         # Include later fragments in the current bucket so a same-bucket break
         # does not make the candle appear complete before trading resumes.
-        horizon = grid(now_ms) + duration
+        horizon = next_boundary(now_ms)
         for session in reversed(self.sessions):
             end = min(horizon, session.close_ms)
             if session.open_ms >= end:
@@ -138,13 +172,13 @@ class Calendar:
             earliest = max(grid(session.open_ms), self.verified_from_ms)
             while opened >= earliest:
                 if opened != last_open:
-                    closed = min(opened + duration, end)
+                    closed = min(next_boundary(opened), end)
                     if closed <= now_ms:
                         slots.append(Slot(opened, closed))
                     last_open = opened
                 if len(slots) == lookback:
                     return tuple(reversed(slots))
-                opened -= duration
+                opened = grid(opened - 1)
         return tuple(reversed(slots))
 
 
@@ -191,14 +225,15 @@ class Validation:
 
 
 class MarketDataValidator:
-    def __init__(self, calendars, overrides=()):
+    def __init__(self, calendars, overrides=(), *, thresholds=DEFAULTS):
+        self.thresholds = thresholds
         self.calendars = calendars
         # Broad overrides first. Equal specificity keeps file order.
         self.overrides = sorted(overrides, key=lambda rule: sum(
             value is not None for value in (rule.symbol, rule.timeframe, rule.session)))
 
     def _thresholds(self, symbol, timeframe, session):
-        result = DEFAULTS[timeframe]
+        result = self.thresholds[timeframe]
         for rule in self.overrides:
             if ((rule.symbol is None or rule.symbol == symbol)
                     and (rule.timeframe is None or rule.timeframe == timeframe)
@@ -207,9 +242,12 @@ class MarketDataValidator:
         return result
 
     def validate(self, symbol, timeframe, *, clock, candles=(), quote=None,
-                 lookback=1, connected=True, error=None, entry=False, expected_open_ms=None):
+                 lookback=1, connected=True, error=None, entry=False, expected_open_ms=None,
+                 context_only=False):
         if type(lookback) is not int or lookback <= 0:
             raise ValueError('Lookback must be a positive number of candles.')
+        if context_only and (entry or timeframe not in ('H4', 'D1')):
+            raise ValueError('Only H4 and D1 trend context can reuse the latest prior-session candle.')
         now = clock.now_ms
         calendar = self.calendars.get(symbol)
         session = calendar.session_at(now) if calendar else None
@@ -236,7 +274,7 @@ class MarketDataValidator:
             return outcome(Status.INVALID_MARKET_DATA, error or 'cTrader connection unavailable.')
         if entry and (not slots or slots[-1].open_ms != expected_open_ms):
             return outcome(Status.STALE_CANDLE, 'The reviewed candle is no longer the latest expected candle.')
-        if not slots or slots[-1].close_ms <= session.open_ms:
+        if not slots or (not context_only and slots[-1].close_ms <= session.open_ms):
             return outcome(Status.WAITING_FOR_CANDLE, 'The current session has yet to complete a candle.')
         if len(slots) != lookback:
             return outcome(Status.INVALID_MARKET_DATA, 'Verified calendar does not cover required lookback.')
@@ -324,6 +362,6 @@ class MarketDataValidator:
         if len(missing) > limits.missing_history_tolerance:
             return outcome(Status.MISSING_CANDLE, 'Required historical candles are missing inside broker sessions.')
         checked = validate_quote()
-        if checked.valid:
+        if checked.valid or checked.status == Status.STALE_QUOTE:
             return replace(checked, candles=tuple(received[key][0] for key in expected if key in received))
         return checked

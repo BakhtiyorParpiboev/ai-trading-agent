@@ -25,7 +25,8 @@ class BrokerSocket extends EventTarget {
           break;
         case 2149:
           assert.equal(payload.accessToken, 'test-token');
-          reply(2150, { permissionScope: 'SCOPE_VIEW', ctidTraderAccount: [{ ctidTraderAccountId: 42, isLive: false }] });
+          reply(2150, { permissionScope: 'SCOPE_VIEW', ctidTraderAccount: [
+            { ctidTraderAccountId: 42, isLive: false, brokerTitleShort: 'Test Broker' }] });
           break;
         case 2102:
           assert.equal(payload.ctidTraderAccountId, 42);
@@ -33,6 +34,13 @@ class BrokerSocket extends EventTarget {
           break;
         case 2114:
           reply(2115, { symbol: [{ symbolName: 'EURUSD', symbolId: '7' }] });
+          break;
+        case 2116:
+          assert.deepEqual(payload, { ctidTraderAccountId: 42, symbolId: ['7'] });
+          reply(2117, { symbol: [{ symbolId: 7, scheduleTimeZone: 'America/New_York',
+            schedule: [{ startSecond: 61200, endSecond: 489600 }],
+            holiday: [{ holidayId: 1, name: 'Test Holiday', scheduleTimeZone: 'UTC',
+              holidayDate: 20812, isRecurring: false, startSecond: 64800, endSecond: 86400 }] }] });
           break;
         case 2127:
           assert.deepEqual(payload.symbolId, ['7']);

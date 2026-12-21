@@ -1,0 +1,857 @@
+{
+  "phase": "development",
+  "history_sha256": "b7543f1869f029ae34948bd7df18ec119fea83638876065a8fd74e5cb2d86454",
+  "native_sha256": "5ec61c54db6c9ad574f32e54bb5bec6fa0e81809354026b17eff4059f35b38fb",
+  "native_fetched_at": "2026-12-18T15:52:17.770Z",
+  "cost_scenarios": {
+    "gross_reference": {
+      "source": "estimated",
+      "components_r": {
+        "spread": 0,
+        "commission": 0,
+        "slippage": 0
+      },
+      "total_r": 0.0
+    },
+    "reference_estimate": {
+      "source": "estimated",
+      "components_r": {
+        "spread": 0.03,
+        "commission": 0.01,
+        "slippage": 0.01
+      },
+      "total_r": 0.05
+    },
+    "stress_estimate": {
+      "source": "estimated",
+      "components_r": {
+        "spread": 0.06,
+        "commission": 0.02,
+        "slippage": 0.02
+      },
+      "total_r": 0.1
+    }
+  },
+  "legacy_calendar_reference": {
+    "EURUSD": {
+      "native_coverage": null,
+      "h1": 4211,
+      "first_ms": 1772190000000,
+      "last_close_ms": 1793394000000,
+      "gaps": 0,
+      "reasons": {
+        "freeze": {
+          "insufficient_h1_history": 119,
+          "insufficient_daily_history": 1886,
+          "no_intact_line": 113,
+          "frozen": 19,
+          "no_aligned_4h_structure": 1793
+        },
+        "line": {
+          "waiting": 263,
+          "failed_first_break": 4,
+          "candidate": 6,
+          "expired": 2,
+          "no_aligned_4h_structure": 6
+        },
+        "range": {
+          "warmup": 15,
+          "no_range": 1594,
+          "waiting": 376,
+          "candidate": 65,
+          "locked": 1640,
+          "cooldown": 521
+        }
+      },
+      "metrics": {
+        "range": {
+          "signals": 65,
+          "resolved": 65,
+          "exclusions": {},
+          "estimated_mean_r": -0.1808,
+          "win_rate": 0.4308,
+          "drawdown_r": 15.25
+        },
+        "line/London/1.3": {
+          "signals": 1,
+          "resolved": 0,
+          "exclusions": {
+            "below_threshold": 5,
+            "insufficient_room": 1
+          },
+          "estimated_mean_r": null,
+          "win_rate": null,
+          "drawdown_r": null
+        },
+        "line/London/1.5": {
+          "signals": 1,
+          "resolved": 0,
+          "exclusions": {
+            "below_threshold": 5,
+            "insufficient_room": 1
+          },
+          "estimated_mean_r": null,
+          "win_rate": null,
+          "drawdown_r": null
+        },
+        "line/New York/1.3": {
+          "signals": 1,
+          "resolved": 0,
+          "exclusions": {
+            "below_threshold": 5,
+            "insufficient_room": 1
+          },
+          "estimated_mean_r": null,
+          "win_rate": null,
+          "drawdown_r": null
+        },
+        "line/New York/1.5": {
+          "signals": 1,
+          "resolved": 0,
+          "exclusions": {
+            "below_threshold": 5,
+            "insufficient_room": 1
+          },
+          "estimated_mean_r": null,
+          "win_rate": null,
+          "drawdown_r": null
+        }
+      },
+      "line_statuses_before_volume_filter": {
+        "volume_excluded": 5,
+        "insufficient_room": 1
+      }
+    },
+    "XAUUSD": {
+      "native_coverage": null,
+      "h1": 4251,
+      "first_ms": 1770879600000,
+      "last_close_ms": 1793394000000,
+      "gaps": 17,
+      "reasons": {
+        "freeze": {
+          "insufficient_h1_history": 119,
+          "insufficient_daily_history": 4132
+        },
+        "line": {},
+        "range": {
+          "warmup": 15,
+          "no_range": 2294,
+          "candidate": 38,
+          "locked": 1001,
+          "cooldown": 476,
+          "waiting": 427
+        }
+      },
+      "metrics": {
+        "range": {
+          "signals": 38,
+          "resolved": 36,
+          "exclusions": {
+            "ambiguous": 1,
+            "invalid_stop": 1
+          },
+          "estimated_mean_r": 0.0056,
+          "win_rate": 0.5556,
+          "drawdown_r": 7.5
+        },
+        "line/London/1.3": {
+          "signals": 0,
+          "resolved": 0,
+          "exclusions": {},
+          "estimated_mean_r": null,
+          "win_rate": null,
+          "drawdown_r": null
+        },
+        "line/London/1.5": {
+          "signals": 0,
+          "resolved": 0,
+          "exclusions": {},
+          "estimated_mean_r": null,
+          "win_rate": null,
+          "drawdown_r": null
+        },
+        "line/New York/1.3": {
+          "signals": 0,
+          "resolved": 0,
+          "exclusions": {},
+          "estimated_mean_r": null,
+          "win_rate": null,
+          "drawdown_r": null
+        },
+        "line/New York/1.5": {
+          "signals": 0,
+          "resolved": 0,
+          "exclusions": {},
+          "estimated_mean_r": null,
+          "win_rate": null,
+          "drawdown_r": null
+        }
+      },
+      "line_statuses_before_volume_filter": {}
+    }
+  },
+  "native_scenarios": {
+    "EURUSD": {
+      "gross_reference": {
+        "native_coverage": {
+          "H4": {
+            "matched": 1052
+          },
+          "D1": {
+            "matched": 175
+          }
+        },
+        "h1": 4211,
+        "first_ms": 1772190000000,
+        "last_close_ms": 1793394000000,
+        "gaps": 0,
+        "reasons": {
+          "freeze": {
+            "insufficient_h1_history": 119,
+            "insufficient_daily_history": 2291,
+            "no_aligned_4h_structure": 1249,
+            "no_intact_line": 185,
+            "frozen": 21
+          },
+          "line": {
+            "waiting": 326,
+            "candidate": 7,
+            "no_aligned_4h_structure": 6,
+            "failed_first_break": 5,
+            "expired": 2
+          },
+          "range": {
+            "warmup": 15,
+            "no_range": 1594,
+            "waiting": 376,
+            "candidate": 65,
+            "locked": 1640,
+            "cooldown": 521
+          }
+        },
+        "metrics": {
+          "range": {
+            "signals": 65,
+            "resolved": 65,
+            "exclusions": {},
+            "estimated_mean_r": -0.1308,
+            "win_rate": 0.4308,
+            "drawdown_r": 12.25
+          },
+          "line/London/1.3": {
+            "signals": 4,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 3,
+              "insufficient_room": 4
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/London/1.5": {
+            "signals": 2,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 5,
+              "insufficient_room": 2
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.3": {
+            "signals": 3,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 4,
+              "insufficient_room": 3
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.5": {
+            "signals": 1,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 6,
+              "insufficient_room": 1
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          }
+        },
+        "line_statuses_before_volume_filter": {
+          "insufficient_room": 4,
+          "volume_excluded": 3
+        }
+      },
+      "reference_estimate": {
+        "native_coverage": {
+          "H4": {
+            "matched": 1052
+          },
+          "D1": {
+            "matched": 175
+          }
+        },
+        "h1": 4211,
+        "first_ms": 1772190000000,
+        "last_close_ms": 1793394000000,
+        "gaps": 0,
+        "reasons": {
+          "freeze": {
+            "insufficient_h1_history": 119,
+            "insufficient_daily_history": 2291,
+            "no_aligned_4h_structure": 1249,
+            "no_intact_line": 185,
+            "frozen": 21
+          },
+          "line": {
+            "waiting": 326,
+            "candidate": 7,
+            "no_aligned_4h_structure": 6,
+            "failed_first_break": 5,
+            "expired": 2
+          },
+          "range": {
+            "warmup": 15,
+            "no_range": 1594,
+            "waiting": 376,
+            "candidate": 65,
+            "locked": 1640,
+            "cooldown": 521
+          }
+        },
+        "metrics": {
+          "range": {
+            "signals": 65,
+            "resolved": 65,
+            "exclusions": {},
+            "estimated_mean_r": -0.1808,
+            "win_rate": 0.4308,
+            "drawdown_r": 15.25
+          },
+          "line/London/1.3": {
+            "signals": 4,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 3,
+              "insufficient_room": 4
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/London/1.5": {
+            "signals": 2,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 5,
+              "insufficient_room": 2
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.3": {
+            "signals": 3,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 4,
+              "insufficient_room": 3
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.5": {
+            "signals": 1,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 6,
+              "insufficient_room": 1
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          }
+        },
+        "line_statuses_before_volume_filter": {
+          "insufficient_room": 4,
+          "volume_excluded": 3
+        }
+      },
+      "stress_estimate": {
+        "native_coverage": {
+          "H4": {
+            "matched": 1052
+          },
+          "D1": {
+            "matched": 175
+          }
+        },
+        "h1": 4211,
+        "first_ms": 1772190000000,
+        "last_close_ms": 1793394000000,
+        "gaps": 0,
+        "reasons": {
+          "freeze": {
+            "insufficient_h1_history": 119,
+            "insufficient_daily_history": 2291,
+            "no_aligned_4h_structure": 1249,
+            "no_intact_line": 185,
+            "frozen": 21
+          },
+          "line": {
+            "waiting": 326,
+            "candidate": 7,
+            "no_aligned_4h_structure": 6,
+            "failed_first_break": 5,
+            "expired": 2
+          },
+          "range": {
+            "warmup": 15,
+            "no_range": 1594,
+            "waiting": 376,
+            "candidate": 65,
+            "locked": 1640,
+            "cooldown": 521
+          }
+        },
+        "metrics": {
+          "range": {
+            "signals": 65,
+            "resolved": 65,
+            "exclusions": {},
+            "estimated_mean_r": -0.2308,
+            "win_rate": 0.4308,
+            "drawdown_r": 18.25
+          },
+          "line/London/1.3": {
+            "signals": 4,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 3,
+              "insufficient_room": 4
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/London/1.5": {
+            "signals": 2,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 5,
+              "insufficient_room": 2
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.3": {
+            "signals": 3,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 4,
+              "insufficient_room": 3
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.5": {
+            "signals": 1,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 6,
+              "insufficient_room": 1
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          }
+        },
+        "line_statuses_before_volume_filter": {
+          "insufficient_room": 4,
+          "volume_excluded": 3
+        }
+      }
+    },
+    "XAUUSD": {
+      "gross_reference": {
+        "native_coverage": {
+          "H4": {
+            "matched": 1113,
+            "missing_native": 6
+          },
+          "D1": {
+            "matched": 185,
+            "missing_native": 1
+          }
+        },
+        "h1": 4251,
+        "first_ms": 1770879600000,
+        "last_close_ms": 1793394000000,
+        "gaps": 17,
+        "reasons": {
+          "freeze": {
+            "insufficient_h1_history": 119,
+            "insufficient_daily_history": 2983,
+            "no_intact_line": 57,
+            "no_aligned_4h_structure": 907,
+            "frozen": 10
+          },
+          "line": {
+            "waiting": 165,
+            "candidate": 3,
+            "failed_first_break": 3,
+            "no_aligned_4h_structure": 3,
+            "expired": 1
+          },
+          "range": {
+            "warmup": 15,
+            "no_range": 2294,
+            "candidate": 38,
+            "locked": 1001,
+            "cooldown": 476,
+            "waiting": 427
+          }
+        },
+        "metrics": {
+          "range": {
+            "signals": 38,
+            "resolved": 36,
+            "exclusions": {
+              "ambiguous": 1,
+              "invalid_stop": 1
+            },
+            "estimated_mean_r": 0.0556,
+            "win_rate": 0.5556,
+            "drawdown_r": 6.5
+          },
+          "line/London/1.3": {
+            "signals": 1,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 2,
+              "insufficient_room": 1
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/London/1.5": {
+            "signals": 1,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 2,
+              "insufficient_room": 1
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.3": {
+            "signals": 0,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 3
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.5": {
+            "signals": 0,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 3
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          }
+        },
+        "line_statuses_before_volume_filter": {
+          "volume_excluded": 2,
+          "insufficient_room": 1
+        }
+      },
+      "reference_estimate": {
+        "native_coverage": {
+          "H4": {
+            "matched": 1113,
+            "missing_native": 6
+          },
+          "D1": {
+            "matched": 185,
+            "missing_native": 1
+          }
+        },
+        "h1": 4251,
+        "first_ms": 1770879600000,
+        "last_close_ms": 1793394000000,
+        "gaps": 17,
+        "reasons": {
+          "freeze": {
+            "insufficient_h1_history": 119,
+            "insufficient_daily_history": 2983,
+            "no_intact_line": 57,
+            "no_aligned_4h_structure": 907,
+            "frozen": 10
+          },
+          "line": {
+            "waiting": 165,
+            "candidate": 3,
+            "failed_first_break": 3,
+            "no_aligned_4h_structure": 3,
+            "expired": 1
+          },
+          "range": {
+            "warmup": 15,
+            "no_range": 2294,
+            "candidate": 38,
+            "locked": 1001,
+            "cooldown": 476,
+            "waiting": 427
+          }
+        },
+        "metrics": {
+          "range": {
+            "signals": 38,
+            "resolved": 36,
+            "exclusions": {
+              "ambiguous": 1,
+              "invalid_stop": 1
+            },
+            "estimated_mean_r": 0.0056,
+            "win_rate": 0.5556,
+            "drawdown_r": 7.5
+          },
+          "line/London/1.3": {
+            "signals": 1,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 2,
+              "insufficient_room": 1
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/London/1.5": {
+            "signals": 1,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 2,
+              "insufficient_room": 1
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.3": {
+            "signals": 0,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 3
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.5": {
+            "signals": 0,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 3
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          }
+        },
+        "line_statuses_before_volume_filter": {
+          "volume_excluded": 2,
+          "insufficient_room": 1
+        }
+      },
+      "stress_estimate": {
+        "native_coverage": {
+          "H4": {
+            "matched": 1113,
+            "missing_native": 6
+          },
+          "D1": {
+            "matched": 185,
+            "missing_native": 1
+          }
+        },
+        "h1": 4251,
+        "first_ms": 1770879600000,
+        "last_close_ms": 1793394000000,
+        "gaps": 17,
+        "reasons": {
+          "freeze": {
+            "insufficient_h1_history": 119,
+            "insufficient_daily_history": 2983,
+            "no_intact_line": 57,
+            "no_aligned_4h_structure": 907,
+            "frozen": 10
+          },
+          "line": {
+            "waiting": 165,
+            "candidate": 3,
+            "failed_first_break": 3,
+            "no_aligned_4h_structure": 3,
+            "expired": 1
+          },
+          "range": {
+            "warmup": 15,
+            "no_range": 2294,
+            "candidate": 38,
+            "locked": 1001,
+            "cooldown": 476,
+            "waiting": 427
+          }
+        },
+        "metrics": {
+          "range": {
+            "signals": 38,
+            "resolved": 36,
+            "exclusions": {
+              "ambiguous": 1,
+              "invalid_stop": 1
+            },
+            "estimated_mean_r": -0.0444,
+            "win_rate": 0.5556,
+            "drawdown_r": 8.5
+          },
+          "line/London/1.3": {
+            "signals": 1,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 2,
+              "insufficient_room": 1
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/London/1.5": {
+            "signals": 1,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 2,
+              "insufficient_room": 1
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.3": {
+            "signals": 0,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 3
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          },
+          "line/New York/1.5": {
+            "signals": 0,
+            "resolved": 0,
+            "exclusions": {
+              "below_threshold": 3
+            },
+            "estimated_mean_r": null,
+            "win_rate": null,
+            "drawdown_r": null
+          }
+        },
+        "line_statuses_before_volume_filter": {
+          "volume_excluded": 2,
+          "insufficient_room": 1
+        }
+      }
+    }
+  },
+  "reviewer_references": {
+    "AU-09": {
+      "source_sha256": "e2751357023b24480061a0079d1326bd73c973d4984d411e358923184b7bdf57",
+      "feed": "HistData XAU/USD M1 bid aggregated to 1H",
+      "review_scope": "line and structure; no approved stop or target",
+      "entry": 1775.708,
+      "signal_ms": 1635944400000,
+      "plan": {
+        "stop": {
+          "price": 1783.758,
+          "swing_ms": 1635926400000,
+          "confirmed_ms": 1635937200000
+        },
+        "costs": {
+          "source": "estimated",
+          "components_r": {
+            "spread": 0.03,
+            "commission": 0.01,
+            "slippage": 0.01
+          },
+          "total_r": 0.05
+        },
+        "balance_risk_bps": 40,
+        "size_per_balance_price_unit": 0.0004732327713694173,
+        "target": 1758.4005,
+        "reward_r": 2.15,
+        "net_rr": 2.0,
+        "obstacle": 1771.848,
+        "status": "insufficient_room"
+      }
+    },
+    "EU-13": {
+      "source_sha256": "8d64c12d14d1b3f746bb1922b9b719484d8605fa2cf5f55a82adf798fe20f1d4",
+      "feed": "TradingView FX:EURUSD",
+      "review_scope": "line and structure; no approved stop or target",
+      "entry": 1.09329,
+      "signal_ms": 1728676800000,
+      "plan": {
+        "stop": {
+          "price": 1.09521,
+          "swing_ms": 1728658800000,
+          "confirmed_ms": 1728669600000
+        },
+        "costs": {
+          "source": "estimated",
+          "components_r": {
+            "spread": 0.03,
+            "commission": 0.01,
+            "slippage": 0.01
+          },
+          "total_r": 0.05
+        },
+        "balance_risk_bps": 40,
+        "size_per_balance_price_unit": 1.9841269841269842,
+        "target": 1.089162,
+        "reward_r": 2.15,
+        "net_rr": 2.0,
+        "obstacle": 1.09319,
+        "status": "insufficient_room"
+      }
+    },
+    "XAU-001": {
+      "source_sha256": "ae0a7c123b3bfae63cea688d8d6d1d1146a180e09a7a2466e93acdfd8c4b6941",
+      "feed": "OANDA",
+      "timeframe": "15M",
+      "entry": 3618.074,
+      "stop": 3655.384,
+      "target": 3559.744,
+      "gross_rr": 1.5634,
+      "comparison": "insufficient reward-to-risk under current rule; H1 cutoff unavailable"
+    }
+  }
+}

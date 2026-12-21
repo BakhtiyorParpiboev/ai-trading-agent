@@ -14,7 +14,9 @@ const PERIODS = {
   H4: { code: 10, duration: 14_400_000 },
   D1: { code: 12, duration: DAY_MS },
 };
-const VALIDATION_PERIODS = { M5: 5, M15: PERIODS.M15.code, H1: PERIODS.H1.code };
+const VALIDATION_PERIODS = { M5: 5, ...Object.fromEntries(
+  Object.entries(PERIODS).map(([name, period]) => [name, period.code]),
+) };
 const MESSAGE = {
   heartbeat: 51,
   errors: [50, 2142],
@@ -22,6 +24,7 @@ const MESSAGE = {
   accounts: [2149, 2150],
   accountAuth: [2102, 2103],
   symbols: [2114, 2115],
+  symbolDetails: [2116, 2117],
   subscribeSpots: [2127, 2128],
   spotEvent: 2131,
   trendbars: [2137, 2138],
@@ -213,6 +216,7 @@ async function main() {
   const { values } = parseArgs({ options: {
     'app-only': { type: 'boolean' },
     'list-symbols': { type: 'boolean' },
+    'symbol-schedule': { type: 'boolean' },
     'validation-stream': { type: 'boolean' },
     symbol: { type: 'string', multiple: true },
     bars: { type: 'string', default: '3' },
@@ -220,8 +224,11 @@ async function main() {
     help: { type: 'boolean' },
   } });
   if (values.help) {
-    console.log('Usage: node scripts/ctrader_feed.mjs [--app-only | --list-symbols | --validation-stream] [--demo] [--symbol NAME]... [--bars 1..20]');
+    console.log('Usage: node scripts/ctrader_feed.mjs [--app-only | --list-symbols | --symbol-schedule | --validation-stream] [--demo] [--symbol NAME]... [--bars 1..20]');
     return;
+  }
+  if (['app-only', 'list-symbols', 'symbol-schedule', 'validation-stream'].filter((mode) => values[mode]).length > 1) {
+    throw new Error('Select only one output mode.');
   }
   const count = apiInteger(values.bars);
   if (!(count >= 1 && count <= 20)) throw new Error('--bars must be an integer from 1 to 20.');
@@ -270,7 +277,13 @@ async function main() {
       console.log(JSON.stringify(symbols.map(({ symbolName, symbolId }) => ({ symbolName, symbolId })), null, 2));
       return;
     }
-    const names = [...new Set(values.symbol ?? ['EURUSD', 'XAUUSD'])];
+    const names = [...new Set(values.symbol ?? ['EURUSD', 'XAUUSD', 'BTCUSD', 'SPX500'])];
+    // Keep journal and calendar keys stable on the Spotware demo account.
+    if (environment === 'demo' && names.includes('SPX500') &&
+        !symbols.some(s => s.symbolName === 'SPX500')) {
+      const index = symbols.find(s => s.symbolName === 'US 500');
+      if (index) symbols.push({ ...index, symbolName: 'SPX500' });
+    }
     if (values['validation-stream']) {
       await validationStream(connection, accountId, names, symbols);
       return;
@@ -280,6 +293,22 @@ async function main() {
       if (!symbol) throw new Error('A requested symbol is unavailable. Run with --list-symbols to check exact broker names.');
       return symbol;
     });
+    if (values['symbol-schedule']) {
+      const { symbol: details = [] } = await connection.request('symbolDetails', {
+        ctidTraderAccountId: accountId,
+        symbolId: selected.map(({ symbolId }) => wireId(symbolId)),
+      });
+      const schedules = selected.map(({ symbolName, symbolId }) => {
+        const detail = details.find((row) => String(row.symbolId) === String(symbolId));
+        if (!detail) throw new Error(`cTrader returned no symbol details for ${symbolName}.`);
+        const { scheduleTimeZone, schedule, holiday } = detail;
+        return { symbolName, symbolId, scheduleTimeZone: scheduleTimeZone ?? null,
+          schedule: schedule ?? [], holiday: holiday ?? [] };
+      });
+      console.log(JSON.stringify({ provider: 'cTrader', environment, broker: account.brokerTitleShort ?? null,
+        capturedAtUtc: new Date().toISOString(), symbols: schedules }, null, 2));
+      return;
+    }
     const { candleCutoffUtc, series } = await snapshot(connection, accountId, selected, count);
     const complete = series.every(({ quote, candles }) =>
       quote && Object.values(candles).every((rows) => rows.length === count));

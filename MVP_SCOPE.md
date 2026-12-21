@@ -14,7 +14,7 @@ and the [feed comparison and offline fallback procedure](docs/research/mvp-feed-
 1. Start on the Daily chart with completed candles. Draw and save the prevailing swing structure, relevant trend lines and support and resistance zones, and record the broader market condition. Next, draw and save the 4H structure and relevant zones, and record the V2 bias and visible swing sequence. Use labeled wick-to-wick trend lines, the opposing pullback boundary where visible, and shaded reaction zones. Label the expected break and the prices for risk and reward. Any projected path is a scenario. Then move to the entry timeframe. Use the approved 4H direction for directional continuation and 4H sideways ranges. For 1H and 15M sideways ranges, the frozen range boundary determines direction.
    Set each drawing’s Visibility to its exact analysis interval. Enable only Days 1–1 for Daily, Hours 4–4 for 4H, or Hours 1–1 for 1H. Disable every other interval, including Ticks and Ranges. Switch through all three charts to verify each drawing appears only on its intended chart.
 2. Freeze the 1H zone before the trigger. Require a decisive, directional candle body through the zone, with a completed close strictly below the lower support edge for a short or strictly above the upper resistance edge for a long. A close inside or on the boundary fails. Apply the directional wick and relative volume checks. Pass on weak breaks or drift across the zone.
-3. When a production V2 signal triggers, present the signal to the human reviewer to set the take-profit (TP) and stop-loss (SL) prices. Keep the signal pending until the reviewer approves the SL and applicable target levels. For setups other than the V2 sideways range breakouts, require at least 2:1 planned reward to risk after estimated costs. Pass when intervening structure leaves insufficient room for the applicable target. Keep planned risk at or below 1% of the sizing base and apply the previously defined lower risk tiers where appropriate.
+3. When a production V2 signal triggers, present the signal to the human reviewer to set the take-profit (TP) and stop-loss (SL) prices. Keep the signal pending until the reviewer approves the SL and applicable target levels. For setups other than the V2 sideways range breakouts, require at least 2:1 planned reward to risk after estimated costs. Pass when intervening structure leaves insufficient room for the applicable target. Apply the entry-timeframe risk limits below.
 4. Freeze SL and target levels before entry. For the sideways setup, follow its partial-exit rules below; for other setups, close on the first touch of TP or SL. A change of structure updates the analysis only. Follow every V2 position until all of it is closed, regardless of elapsed time. If available history ends first, record the remaining position as unresolved. The five-bar reveal is an evidence checkpoint. Save the initial Daily, 4H and entry-timeframe charts, then the exit chart with the original levels, UTC entry and exit evidence, elapsed time, exit reason, and realized R. For an intrabar exit on hourly data, report the triggering candle's time window unless finer data confirms the exact time.
 
 ## V2 rule revision after Day 5
@@ -23,7 +23,7 @@ Retain the default 4H V2 classifier and record the reviewer's 1H market-conditio
 
 A qualifying short needs a completed red body break below the zone, a lower wick no longer than the body, and verified relative volume. Apply Daily structure, liquidity, news and risk checks before approval. A move above the defining 1H lower high changes the bearish structure assessment. A completed 1H close below the latest higher low confirms the opposite structural change in an uptrend. See the sizing and macro sections for the risk tiers and event windows.
 
-Reserve 23 November through 18 December 2026 UTC on EUR/USD and XAU/USD for prospective evaluation. Freeze rule settings before using those bars. EU-13 and AU-09 are previously reviewed development examples. [Day 5 frozen charts and review decisions](output/pdf/day5-v2-frozen-replay.pdf).
+Reserve 21–27 December 2026 and 4–17 January 2027 UTC on EUR/USD and XAU/USD for independent evaluation. Quarantine the exposed window of 23 November–18 December 2026 UTC. EU-13 and AU-09 are previously reviewed development examples. [Day 5 frozen charts and review decisions](output/pdf/day5-v2-frozen-replay.pdf).
 
 The demo covers EUR/USD and XAU/USD. The strategy uses 4H candles for directional bias, Daily candles for broader context, and 1H or 15M candles for directional continuation entries. For sideways ranges, use a 1H trigger for a 4H range, and use the range timeframe for 1H and 15M ranges. The qualifying breakout close is the entry signal. The first scanner setup to implement and replay is the 1H line-zone breakout. M5 is used in V2 for data freshness and clock synchronization checks. M5 strategy support is deferred to V3.
 
@@ -55,7 +55,7 @@ Send the notification after the trigger candle closes. Identify the instrument, 
 
 BTC reference (Binance BTC/USDT, November 2026). The shaded 1H chart shows the local range and the first downside excursion failed to hold. Evaluate each fresh break at its own 1H close against the frozen support. The later move marked by the white box shows follow-through below support.
 
-Set maximum risk of 0.5% smaller than usual trades for healthy trend market condition. The human sets the entry and SL after the signal, using the last structural swing low as the long stop reference or the last swing high for a short. Use the distance from entry to the initial SL as 1R. At entry, set TP1 at 0.5R in the trade direction and TP2 at 1R. Close 50% of the original position at TP1 and the remaining 50% at TP2. If SL is hit first, close the whole position. After TP1, keep the original SL on the remaining half. Record each partial fill, costs and realized R based on the original position risk. Review costs, news, liquidity and account exposure before approval. The user makes the final trade decision and places orders manually.
+Use the same entry-timeframe risk limits as healthy trend trades. The human sets the entry and SL after the signal, using the last structural swing low as the long stop reference or the last swing high for a short. Use the distance from entry to the initial SL as 1R. At entry, set TP1 at 0.5R in the trade direction and TP2 at 1R. Close 50% of the original position at TP1 and the remaining 50% at TP2. If SL is hit first, close the whole position. After TP1, keep the original SL on the remaining half. Record each partial fill, costs and realized R based on the original position risk. Review costs, news, liquidity and account exposure before approval. The user makes the final trade decision and places orders manually.
 
 The partial exit is intended to secure some profit sooner and reduce exposure and worry on this lower-confidence setup. Compare overall P&L against the previous single exit in backtesting. Before costs, both targets produce +0.75R in total; TP1 followed by the original stop produces -0.25R, and the stop before TP1 produces -1R. Execution costs and slippage affect actual results. When one candle touches the stop and a target and the order is unknown, mark the replay outcome as ambiguous.
 
@@ -100,12 +100,12 @@ Check whether available feed activity and spread evidence support normal liquidi
 
 The marked 4H chart shows selected swing highs forming descending resistance and selected swing lows forming a lower descending boundary. The circled points use visible extremes and span multiple swings. This chart illustrates anchors for the broader channel; entry lines must also be identified on the chosen 1H or 15M timeframe.
 
-Proposed algorithm for review:
+Approved replay algorithm for v2-frozen/2:
 
 1. Detect swing-high and swing-low candidates with a configurable number of completed bars on each side. A pivot is available only after the right-side bars close. Use a defined tie policy for equal highs or lows.
 2. Form candidate support lines through two confirmed lows and resistance lines through two confirmed highs. Use wick extremes as the initial proposed anchor prices. Project using candle indices, with the slope fixed from those two anchors.
-3. Score candidate lines using later touches within a configurable price tolerance, spacing between touches, recency, and body violations. Two points define a candidate; additional independent touches strengthen it. A deterministic selection rule and numeric parameters remain to be agreed from more labeled charts.
-4. Represent a zone as a tolerance band around the selected line. The width must use an explicit instrument-aware parameter or historical volatility measure. Its definition remains pending.
+3. Score candidate lines using later touches within a configurable price tolerance, spacing between touches, recency, and body violations. Two points define a candidate; additional independent touches strengthen it. For replay use the V-01 tie break below and retain spacing and recency for review.
+4. Represent a zone as a tolerance band around the selected line. The width must use an explicit instrument-aware parameter or historical volatility measure. Use the frozen V-02 half-width below.
 5. Freeze the selected anchors and zone before evaluating the breakout candle. Store the anchor times, prices, confirmation times, and parameter version. Future candles must never redraw the historical decision.
 
 For the V2 bearish continuation setup, start at the confirmed swing low that launches the 1H rebound and project through a confirmed higher low. Use the swing extremes and prefer a line that tracks the pullback's lower boundary and respects the visible reactions. A line that starts midway up the move, slopes down, or skips the first convincing break fails this setup. Apply the AU-09 markup as a review reference for the origin, slope, and break zone. Store the original and revised annotations when a reviewer corrects a drawing.
@@ -127,7 +127,7 @@ The user's direction-specific fake-breakout rule is:
 
 Compare only the specified wick for that direction. Equality is allowed by the user's strict greater-than wording; record this interpretation for review. A zero body cannot provide the required directional body break. Passing the wick check still requires the body-crossing and close conditions below. These measurements describe candle geometry.
 
-A directional continuation short candidate requires bearish 4H bias, a red candle, a body crossing the support boundary, and a close below the zone's lower edge. A long candidate reverses these conditions at resistance. A wick-only excursion fails. A candle entirely beyond the zone after a gap does not by itself demonstrate a body crossing. The exact crossing convention for sloped zones must be fixed before implementation.
+A directional continuation short candidate requires bearish 4H bias, a red candle, a body crossing the support boundary, and a close below the zone's lower edge. A long candidate reverses these conditions at resistance. A wick-only excursion fails. A candle entirely beyond the zone after a gap does not by itself demonstrate a body crossing. Evaluate both endpoints at the trigger index. Open at or behind the near edge and close strictly past the far edge.
 
 For the V2 short, record the breakout candle's volume, the feed and volume type, the comparison window, and whether volume qualified. Price-only candles and missing volume leave the volume gate unverified. Record the exact provider symbol and verify which timeframes provide volume. Use TradingView as a manual reference and a permitted feed for programmatic volume checks. Label tick volume as a feed activity measure when that is what the feed supplies. Volume and liquidity thresholds still need to be validated.
 
@@ -145,7 +145,9 @@ Measure the widest vertical price span of the marked compression before entry. P
 
 ## Risk and position sizing
 
-Set the risk percentage before calculating the cash amount or lot size. A fully qualified entry has a maximum planned loss of 1% of the account sizing base. For an otherwise eligible setup with lower conviction or greater perceived risk, select 0.3%–0.5% and reduce the lot size accordingly. Prior trade profits and losses do not determine the risk tier. On a $100,000 sizing base, 1% is $1,000 and 0.3%–0.5% is $300–$500.
+Use current account balance for the total planned stop loss including estimated round-trip costs. The entry timeframe sets the budget for the entire position, including both halves of a sideways trade. M5 uses 0.1%, M15 uses 0.2% and H1 uses 0.4%. On a $10,000 balance the limits are $10, $20 and $40 respectively. M5 remains a future strategy timeframe. Use 1R for the final sideways target and require 2:1 after costs for healthy trend continuation.
+
+At the signal close, calculate ATR(14) from the completed entry-timeframe candles. Use ATR as a price-volatility measure and assess liquidity through spread and feed activity. For a draft stop, use a confirmed swing low for a long or swing high for a short and apply the configured ATR buffer outside that swing. Use the approved reward and partial-exit rules to propose targets. The reviewer can enter their own stop and targets and see an updated size and risk check before approving them. [ATR sizing and review workflow](docs/validation/2026-12-19/atr-sizing-review.md)
 
 Size the position using the distance to the stop, the instrument's value per unit of price movement, account-currency conversion where needed, and estimated spread, fees, and slippage. Round size down to the permitted increment. If the minimum size, costs, or available inputs prevent a reliable position within the chosen budget, pass or hold for review. Record the sizing base, selected risk percent, reason for the tier, risk amount, size, and cost estimates with the proposal.
 
@@ -193,9 +195,11 @@ Store event times in UTC and display Seoul time. Track separately scheduled anno
 2. Draw and save Daily swing structure, trend lines and relevant zones. Then draw and save the 4H structure and zones and calculate the V2 4H bias. Complete both before assessing an entry that requires their alignment. Apply Daily and 4H alignment checks to directional continuation and sideways ranges formed on 4H. For 1H and 15M sideways ranges, use the available Daily and 4H context. If required context is missing, an alert may still show the breakout with its context explicitly marked incomplete. Report any observed higher-timeframe sideways condition. Store V1 counts as comparison diagnostics when required.
 3. Select and freeze the entry-timeframe line or zone using only confirmed historical anchors. Store its defining prices and timestamps.
 4. Evaluate the completed trigger candle for direction, body crossing, a close strictly beyond the outer edge, and the direction-specific wick rule. Send the notification after that candle closes. Use the qualifying breakout close as the signal time and move directly to entry review. For the V2 short, verify relative volume on the crossing candle and review Daily liquidity separately.
-5. Present the evidence, proposed entry price, setup, expected and alternative price paths, and the agent’s 1–100% assessments of entry-price quality, setup quality, and expected trade quality. Show technical qualification, liquidity, risk, and news status separately, including the broader macro and fundamental review window. The reviewer chooses Reject, Wait, or Confirm. Reject closes the candidate. Wait keeps it in entry review. A newer qualifying trigger takes priority over an older candidate. Record the choice and time.
-6. On Confirm, the reviewer records the reward-to-risk ratio, TP and SL zones, and a short reason. For sideways trades, use the two targets defined above and calculate net reward to risk across both position halves. Validate the levels against the planned entry and calculate position size. Recalculate if the reviewer revises a level before entry. Store and freeze the approved levels. Recheck current eligibility, including the selected risk tier, 1% cap and four-hour news restriction, before the reviewer places the order manually.
+5. Present the evidence, proposed entry price, setup, expected and alternative price paths, and the agent’s 1–100% setup quality score. Show technical qualification, liquidity, risk, and news status separately, including the broader macro and fundamental review window. The reviewer assesses the current execution price, spread, estimated slippage, and the trade plan before approving manual entry. The reviewer chooses Reject, Wait, or Confirm. Reject closes the candidate. Wait parks it until the next expected trigger candle close and blocks entry from that signal. At that close the old signal expires, and a new candidate requires a qualifying trigger. A repeated excursion on a locked range is ineligible until V-07 rearms it. Record the choice and time.
+6. On Confirm, the reviewer records the reward-to-risk ratio, TP and SL zones, and a short reason. For sideways trades, use the two targets defined above and calculate net reward to risk across both position halves. Validate the levels against the planned entry and calculate position size. Recalculate if the reviewer revises a level before entry. Store and freeze the approved levels. Recheck current eligibility, including the applicable balance risk limit and four-hour news restriction, before the reviewer places the order manually.
 7. The agent monitors the applicable frozen exit levels. The human takes over when the agent is unavailable. For sideways trades, log each partial exit and the stop or final target on the remaining position; for other trades, log the first touch of TP or SL. Record any remaining open position as unresolved at the end of available data. Record manual demo fills, costs, corrections, and outcomes in the journal. Link every fill to its proposal and decision. Keep scanner-rule versions and original evidence for later replay and AI feedback.
+
+Consider automated entry-price quality and expected-trade quality scores in V3 if autonomous order placement is approved. [V3 score proposals](docs/setup-quality-scoring.md#v3-score-proposals)
 
 ## Acceptance examples
 
@@ -209,10 +213,9 @@ Store event times in UTC and display Seoul time. Track separately scheduled anno
 ## Remaining decisions
 
 - Calibrate how to place structural stops and identify intervening zones ahead of a 2R target.
-- Confirm the prop-account sizing base when nominal account size and current balance differ.
 
 - Set the broader Daily structure lookback and confirm the wick-equality interpretation.
-- Define pivot confirmation, zone tolerance, anchor ranking, relative-volume thresholds, and a Daily liquidity test from annotated cases and matched feeds.
+- Validate the approved replay parameters on matched feeds. Calibrate a separate Daily liquidity test.
 - Select the calendar provider and event-name mapping, including which scheduled Fed Chair speeches qualify as major. Define a measurable calendar freshness threshold. Trade #33 remains a possible news-rule example.
 
 Reference charts: [XAU/USD 4H context](https://www.tradingview.com/x/Vf95loRx/) and [XAU/USD 1H line-zone breakouts](https://www.tradingview.com/x/DaDCQGOU/).
@@ -220,3 +223,27 @@ Reference charts: [XAU/USD 4H context](https://www.tradingview.com/x/Vf95loRx/) 
 ## Multi-timeframe bias comparison
 
 Evaluate V1 and V2 independently on identical completed candles for 1H, 4H, and Daily. V2 supplies the 4H bias for the active workflow and uses signed ER20/50, the EMA50 slope over five candles, and Wilder ADX14. V1 uses its original candle-count settings for comparison. See README.md for evaluation conventions and docs/research/trendline-anchor-research.md for the isolated anchor experiment.
+
+## Approved scanner rules for replay, December 17, 2026
+
+Use `v2-frozen/2` for new experiments. Keep `v2-h1-line-zone/1` for historical comparison.
+The following parameters supersede earlier open settings for these experiments.
+They carry no live performance claim. Human approval, liquidity, macro, news,
+risk, manual orders and frozen exits remain mandatory.
+
+| ID | Rule |
+| --- | --- |
+| V-01 | Supply the pullback origin before reveal. Require unique wick pivots with two completed bars on either side. Select the correctly sloped second pivot with most later confirmed reactions within the band, breaking ties by earliest second pivot. Reject prior closes through the far edge. Freeze once and retire the line after its first outside close. |
+| V-02 | Freeze half-width at 0.15 times ATR(14), using the arithmetic mean of 14 completed true ranges on the setup timeframe. |
+| V-03 | For continuation, compare trigger ticks to the median of 20 earlier trading days at the same London or New York local hour. Record both inclusive 1.3× and 1.5× results on one candidate. Below 1.3× fails. At 2× or more flag news and spread review. |
+| V-04 | H4 V2 and the latest two confirmed highs and lows must agree. Require HH/HL for longs or LH/LL for shorts, with the protected swing intact on closes. Opposing Daily V2 blocks. Retain human Daily structure review. |
+| V-05 | Freeze the highest high and lowest low of the supplied formation. Require two reactions per edge within V-02 tolerance, each closing away, with two intervening bars and an intervening close away from that edge. Never enlarge the range. |
+| V-06 | Count completed formation bars before the trigger. M15 requires 12–64, H1 8–48, H4 6–30. Expire beyond the maximum or invalidate on structural failure. A reviewer can retire a broken structure. |
+| V-07 | One active range per feed, symbol and formation timeframe. Keep one attempt in review or monitoring. After rejection or full exit require two consecutive completed trigger closes strictly inside the original range before a fresh attempt. A failed initial breakout stays armed. |
+| V-08 | H1 and M15 ranges treat missing or opposing higher frames as context only. H4 ranges freeze the preceding healthy H4 trend and protected swing. Use its direction and current aligned Daily V2 at the H1 break. |
+| V-09 | Use complete ordered ticks, then contiguous lower bars matching parent extremes, then OHLC bounds. Preserve ambiguity, best and worst gross R, and unresolved positions separately. |
+| V-10 | Record absolute trigger body divided by prior trigger-timeframe ATR(14) as evidence only. |
+| V-11 | Compare paired spread with the median of 20 earlier local-time samples. At most 1.5× passes spread alone, above 1.5× through 2× needs review, above 2× blocks. Missing baseline or stale quote blocks entry. Keep the candidate visible. |
+| V-12 | Freeze chronological development, validation and untouched test boundaries before evaluation. Quarantine November 23 through December 18, 2026 UTC. Reserve December 21–27, 2026 and January 4–17, 2027 UTC for unseen testing only. Keep each case through exit within one window. Exclude previously reviewed cases from untouched tests. Separate setup, symbol, session, timeframe and RVOL results. Account for costs and unresolved cases. |
+
+See the [replay protocol and conflict checks](docs/validation/2026-12-17/scanner.md).

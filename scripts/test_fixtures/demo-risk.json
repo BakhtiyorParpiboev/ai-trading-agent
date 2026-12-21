@@ -1,0 +1,19 @@
+{
+  "environment": "demo",
+  "symbol": "EURUSD",
+  "direction": "LONG",
+  "timeframe": "H1",
+  "setup": "continuation",
+  "stop": "1.09800",
+  "quote": {"symbol": "EURUSD", "bid": "1.09990", "ask": "1.10000", "source_ms": 1800000000000},
+  "account": {
+    "balance": "10000", "currency": "USD", "source_ms": 1800000000000,
+    "positions_complete": true,
+    "positions": [{"symbol": "XAUUSD", "risk_cash": "25", "gross_notional": "12000"}]
+  },
+  "contract": {
+    "symbol": "EURUSD", "price_step": "0.00001", "units_per_lot": "100000",
+    "quote_currency": "USD", "round_trip_cost_per_lot": "8",
+    "min_lot": "0.01", "lot_step": "0.01", "max_lot": "100"
+  }
+}

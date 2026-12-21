@@ -1,0 +1,344 @@
+{
+  "M5": {
+    "target_close": "2026-12-19T05:30:00+00:00",
+    "expected_open": "2026-12-19T05:25:00+00:00",
+    "broker": "Spotware",
+    "quote_samples": [
+      {
+        "source_ms": 1797657996781,
+        "bid": 46934.25,
+        "ask": 46954.11,
+        "observed_utc": "2026-12-19T05:26:37.293000+00:00",
+        "age_ms": 512
+      },
+      {
+        "source_ms": 1797657999581,
+        "bid": 46933.28,
+        "ask": 46954.37,
+        "observed_utc": "2026-12-19T05:26:39.898000+00:00",
+        "age_ms": 317
+      },
+      {
+        "source_ms": 1797657999981,
+        "bid": 46933.42,
+        "ask": 46953.6,
+        "observed_utc": "2026-12-19T05:26:40.550000+00:00",
+        "age_ms": 569
+      }
+    ],
+    "session_schedule": {
+      "symbolName": "BTCUSD",
+      "scheduleTimeZone": "Europe/Bucharest",
+      "schedule": [
+        {
+          "startSecond": 0,
+          "endSecond": 86395
+        },
+        {
+          "startSecond": 86400,
+          "endSecond": 172795
+        },
+        {
+          "startSecond": 172800,
+          "endSecond": 259195
+        },
+        {
+          "startSecond": 259200,
+          "endSecond": 345595
+        },
+        {
+          "startSecond": 345600,
+          "endSecond": 431995
+        },
+        {
+          "startSecond": 432000,
+          "endSecond": 518395
+        },
+        {
+          "startSecond": 518400,
+          "endSecond": 604795
+        }
+      ],
+      "holiday": []
+    },
+    "lookback": 100,
+    "first_valid": {
+      "symbol": "BTCUSD",
+      "timeframe": "M5",
+      "status": "VALID",
+      "evaluated_at": "2026-12-19T05:30:00.793000+00:00",
+      "expected_candle_open": "2026-12-19T05:25:00+00:00",
+      "expected_candle_close": "2026-12-19T05:30:00+00:00",
+      "actual_candle_open": "2026-12-19T05:25:00+00:00",
+      "quote_age_s": 0.411,
+      "clock_offset_ms": 18.671,
+      "future_data_offset_ms": 0,
+      "thresholds": {
+        "candle_grace_s": 10,
+        "scan_quote_age_s": 5,
+        "retry_s": 2,
+        "execution_quote_age_s": 3,
+        "future_tolerance_s": 1,
+        "missing_history_tolerance": 0
+      },
+      "reason": "Required market data is valid.",
+      "retry_count": 0,
+      "recovery_timestamp": null,
+      "observed_candle_delay_ms": 792,
+      "observed_after_grace": false,
+      "missing_candles": [],
+      "duplicate_candles": 0,
+      "bias_diagnostic": {
+        "bias_v2": "NEUTRAL",
+        "regime": "TRANSITION",
+        "indicators": {
+          "signed_er_fast": 0.11359638934060001,
+          "signed_er_slow": 0.2248971054584741,
+          "adx": 17.854025287919555,
+          "plus_di": 25.51795309615037,
+          "minus_di": 23.33220823184281,
+          "ema": 46756.70790300556,
+          "ema_slope": 35.067975853373355,
+          "price_above_ema": true,
+          "trend_strength": "WEAK"
+        },
+        "reason": "Indicators disagree or confirmation is insufficient."
+      }
+    },
+    "target_analyses": 1,
+    "target_candle_reread": {
+      "open_ms": 1797657900000,
+      "open": 46954.93,
+      "high": 46962.02,
+      "low": 46912.13,
+      "close": 46943.66,
+      "tick_volume": 901,
+      "requested_ms": 1797658206706,
+      "received_ms": 1797658207019
+    },
+    "restart": {
+      "symbol": "BTCUSD",
+      "timeframe": "M5",
+      "status": "VALID",
+      "evaluated_at": "2026-12-19T05:30:07.450000+00:00",
+      "expected_candle_open": "2026-12-19T05:25:00+00:00",
+      "expected_candle_close": "2026-12-19T05:30:00+00:00",
+      "actual_candle_open": "2026-12-19T05:25:00+00:00",
+      "quote_age_s": 0.869,
+      "clock_offset_ms": 18.671,
+      "future_data_offset_ms": 0,
+      "thresholds": {
+        "candle_grace_s": 10,
+        "scan_quote_age_s": 5,
+        "retry_s": 2,
+        "execution_quote_age_s": 3,
+        "future_tolerance_s": 1,
+        "missing_history_tolerance": 0
+      },
+      "reason": "Required market data is valid.",
+      "retry_count": 0,
+      "recovery_timestamp": null,
+      "observed_candle_delay_ms": 7449,
+      "observed_after_grace": false,
+      "missing_candles": [],
+      "duplicate_candles": 0
+    },
+    "trace": [
+      {
+        "evaluated_utc": "2026-12-19T05:30:00.793000+00:00",
+        "status": "VALID",
+        "expected_open_utc": "2026-12-19T05:25:00+00:00",
+        "expected_close_utc": "2026-12-19T05:30:00+00:00",
+        "observed_delay_ms": 792,
+        "quote_age_s": 0.411
+      },
+      {
+        "evaluated_utc": "2026-12-19T05:30:02.808000+00:00",
+        "status": "VALID",
+        "expected_open_utc": "2026-12-19T05:25:00+00:00",
+        "expected_close_utc": "2026-12-19T05:30:00+00:00",
+        "observed_delay_ms": 2806,
+        "quote_age_s": 0.826
+      },
+      {
+        "evaluated_utc": "2026-12-19T05:30:05.022000+00:00",
+        "status": "VALID",
+        "expected_open_utc": "2026-12-19T05:25:00+00:00",
+        "expected_close_utc": "2026-12-19T05:30:00+00:00",
+        "observed_delay_ms": 4997,
+        "quote_age_s": 0.841
+      },
+      {
+        "evaluated_utc": "2026-12-19T05:30:07.020000+00:00",
+        "status": "VALID",
+        "expected_open_utc": "2026-12-19T05:25:00+00:00",
+        "expected_close_utc": "2026-12-19T05:30:00+00:00",
+        "observed_delay_ms": 7019,
+        "quote_age_s": 0.439
+      }
+    ]
+  },
+  "M15": {
+    "target_close": "2026-12-19T05:30:00+00:00",
+    "expected_open": "2026-12-19T05:15:00+00:00",
+    "broker": "Spotware",
+    "quote_samples": [
+      {
+        "source_ms": 1797658130656,
+        "bid": 46952.4,
+        "ask": 46972.95,
+        "observed_utc": "2026-12-19T05:28:51.027000+00:00",
+        "age_ms": 371
+      },
+      {
+        "source_ms": 1797658131782,
+        "bid": 46954.82,
+        "ask": 46974.47,
+        "observed_utc": "2026-12-19T05:28:52.330000+00:00",
+        "age_ms": 548
+      },
+      {
+        "source_ms": 1797658132183,
+        "bid": 46954.91,
+        "ask": 46974.46,
+        "observed_utc": "2026-12-19T05:28:52.981000+00:00",
+        "age_ms": 798
+      }
+    ],
+    "session_schedule": {
+      "symbolName": "BTCUSD",
+      "scheduleTimeZone": "Europe/Bucharest",
+      "schedule": [
+        {
+          "startSecond": 0,
+          "endSecond": 86395
+        },
+        {
+          "startSecond": 86400,
+          "endSecond": 172795
+        },
+        {
+          "startSecond": 172800,
+          "endSecond": 259195
+        },
+        {
+          "startSecond": 259200,
+          "endSecond": 345595
+        },
+        {
+          "startSecond": 345600,
+          "endSecond": 431995
+        },
+        {
+          "startSecond": 432000,
+          "endSecond": 518395
+        },
+        {
+          "startSecond": 518400,
+          "endSecond": 604795
+        }
+      ],
+      "holiday": []
+    },
+    "lookback": 100,
+    "first_valid": {
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "status": "VALID",
+      "evaluated_at": "2026-12-19T05:30:01.779000+00:00",
+      "expected_candle_open": "2026-12-19T05:15:00+00:00",
+      "expected_candle_close": "2026-12-19T05:30:00+00:00",
+      "actual_candle_open": "2026-12-19T05:15:00+00:00",
+      "quote_age_s": 0.196,
+      "clock_offset_ms": 18.671,
+      "future_data_offset_ms": 0,
+      "thresholds": {
+        "candle_grace_s": 15,
+        "scan_quote_age_s": 10,
+        "retry_s": 3,
+        "execution_quote_age_s": 3,
+        "future_tolerance_s": 1,
+        "missing_history_tolerance": 0
+      },
+      "reason": "Required market data is valid.",
+      "retry_count": 0,
+      "recovery_timestamp": null,
+      "observed_candle_delay_ms": 1777,
+      "observed_after_grace": false,
+      "missing_candles": [],
+      "duplicate_candles": 0,
+      "bias_diagnostic": {
+        "bias_v2": "BULLISH",
+        "regime": "TRENDING",
+        "indicators": {
+          "signed_er_fast": 0.4707054729515998,
+          "signed_er_slow": 0.26646789761919215,
+          "adx": 46.53993156469772,
+          "plus_di": 27.804667644850436,
+          "minus_di": 12.067835332932303,
+          "ema": 46191.41231346845,
+          "ema_slope": 158.24789732238423,
+          "price_above_ema": true,
+          "trend_strength": "STRONG"
+        },
+        "reason": "Positive efficiency, price above rising EMA and confirmed ADX."
+      }
+    },
+    "target_analyses": 1,
+    "target_candle_reread": {
+      "open_ms": 1797657300000,
+      "open": 46863.89,
+      "high": 46964.4,
+      "low": 46863.89,
+      "close": 46943.66,
+      "tick_volume": 2843,
+      "requested_ms": 1797658204479,
+      "received_ms": 1797658204770
+    },
+    "restart": {
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "status": "VALID",
+      "evaluated_at": "2026-12-19T05:30:07.419000+00:00",
+      "expected_candle_open": "2026-12-19T05:15:00+00:00",
+      "expected_candle_close": "2026-12-19T05:30:00+00:00",
+      "actual_candle_open": "2026-12-19T05:15:00+00:00",
+      "quote_age_s": 0.838,
+      "clock_offset_ms": 18.671,
+      "future_data_offset_ms": 0,
+      "thresholds": {
+        "candle_grace_s": 15,
+        "scan_quote_age_s": 10,
+        "retry_s": 3,
+        "execution_quote_age_s": 3,
+        "future_tolerance_s": 1,
+        "missing_history_tolerance": 0
+      },
+      "reason": "Required market data is valid.",
+      "retry_count": 0,
+      "recovery_timestamp": null,
+      "observed_candle_delay_ms": 7417,
+      "observed_after_grace": false,
+      "missing_candles": [],
+      "duplicate_candles": 0
+    },
+    "trace": [
+      {
+        "evaluated_utc": "2026-12-19T05:30:01.779000+00:00",
+        "status": "VALID",
+        "expected_open_utc": "2026-12-19T05:15:00+00:00",
+        "expected_close_utc": "2026-12-19T05:30:00+00:00",
+        "observed_delay_ms": 1777,
+        "quote_age_s": 0.196
+      },
+      {
+        "evaluated_utc": "2026-12-19T05:30:04.772000+00:00",
+        "status": "VALID",
+        "expected_open_utc": "2026-12-19T05:15:00+00:00",
+        "expected_close_utc": "2026-12-19T05:30:00+00:00",
+        "observed_delay_ms": 4770,
+        "quote_age_s": 0.591
+      }
+    ]
+  }
+}

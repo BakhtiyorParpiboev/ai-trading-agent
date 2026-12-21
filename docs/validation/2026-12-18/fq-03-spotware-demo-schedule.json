@@ -1,0 +1,64 @@
+{
+  "provider": "cTrader",
+  "environment": "demo",
+  "broker": "Spotware",
+  "capturedAtUtc": "2026-12-18T14:50:06.574Z",
+  "symbols": [
+    {
+      "symbolName": "EURUSD",
+      "symbolId": 1,
+      "scheduleTimeZone": "America/New_York",
+      "schedule": [
+        {
+          "startSecond": 61205,
+          "endSecond": 145795
+        },
+        {
+          "startSecond": 147605,
+          "endSecond": 232195
+        },
+        {
+          "startSecond": 234005,
+          "endSecond": 318595
+        },
+        {
+          "startSecond": 320405,
+          "endSecond": 404995
+        },
+        {
+          "startSecond": 406805,
+          "endSecond": 491395
+        }
+      ],
+      "holiday": []
+    },
+    {
+      "symbolName": "XAUUSD",
+      "symbolId": 41,
+      "scheduleTimeZone": "UTC",
+      "schedule": [
+        {
+          "startSecond": 82860,
+          "endSecond": 165540
+        },
+        {
+          "startSecond": 169260,
+          "endSecond": 251940
+        },
+        {
+          "startSecond": 255660,
+          "endSecond": 338340
+        },
+        {
+          "startSecond": 342060,
+          "endSecond": 424740
+        },
+        {
+          "startSecond": 428460,
+          "endSecond": 511020
+        }
+      ],
+      "holiday": []
+    }
+  ]
+}

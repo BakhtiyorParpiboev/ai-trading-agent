@@ -1,0 +1,25 @@
+{
+  "symbol": "BTCUSD",
+  "feed_id": "spotware-demo",
+  "direction": "SHORT",
+  "session": "New York",
+  "origin_utc": "2026-12-16T18:00:00+00:00",
+  "context_limits": {
+    "H4": {
+      "candle_grace_s": 30,
+      "scan_quote_age_s": 15,
+      "retry_s": 5,
+      "execution_quote_age_s": 3,
+      "future_tolerance_s": 1,
+      "missing_history_tolerance": 0
+    },
+    "D1": {
+      "candle_grace_s": 30,
+      "scan_quote_age_s": 15,
+      "retry_s": 5,
+      "execution_quote_age_s": 3,
+      "future_tolerance_s": 1,
+      "missing_history_tolerance": 0
+    }
+  }
+}

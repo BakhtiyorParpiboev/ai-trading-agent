@@ -167,6 +167,53 @@ class ValidatorTests(TestCase):
         self.assertEqual(self.check(now=BASE + 5 * M, entry=True,
                                     expected_open_ms=expected).status, Status.STALE_CANDLE)
 
+    def test_daily_context_uses_latest_completed_candle_after_reopening(self):
+        closed = utc_ms("2026-11-02T21:29:55Z")
+        opened = utc_ms("2026-11-01T22:00:00Z")
+        now = utc_ms("2026-11-02T22:00:20Z")
+        reopen = utc_ms("2026-11-02T22:00:05Z")
+        local = Calendar(opened, now + 60 * M, (
+            Session(opened + 5000, closed, "first"),
+            Session(reopen, now + 60 * M, "reopen"),
+        ), {"D1": 17 * 3600, "H1": 0}, {"D1": "America/New_York"})
+        limits = {**DEFAULTS, "D1": replace(DEFAULTS["H1"], candle_grace_s=20)}
+        validator = MarketDataValidator({"EURUSD": local}, thresholds=limits)
+        bar = item(opened=opened, requested=closed)
+        clock = ClockReading(now, True, 0)
+        quote = Quote(now, 1, 1.02)
+        self.assertEqual(validator.validate("EURUSD", "D1", clock=clock, quote=quote,
+                                            candles=[bar]).status, Status.WAITING_FOR_CANDLE)
+        self.assertTrue(validator.validate("EURUSD", "D1", clock=clock, quote=quote,
+                                           candles=[bar], context_only=True).valid)
+        self.assertEqual(validator.validate("EURUSD", "D1", clock=clock, quote=quote,
+                                            context_only=True).status, Status.MISSING_CANDLE)
+        self.assertEqual(validator.validate("EURUSD", "H1", clock=clock, quote=quote).status,
+                         Status.WAITING_FOR_CANDLE)
+        closed_clock = ClockReading(closed + 5000, True, 0)
+        self.assertEqual(validator.validate("EURUSD", "D1", clock=closed_clock, quote=quote,
+                                            candles=[bar], context_only=True).status, Status.MARKET_CLOSED)
+
+    def test_local_daily_grid_tracks_23_and_25_hour_days(self):
+        for opened, closed in (("2026-03-07T22:00:00Z", "2026-03-08T21:00:00Z"),
+                               ("2026-10-31T21:00:00Z", "2026-11-01T22:00:00Z")):
+            with self.subTest(closed=closed):
+                start, end = utc_ms(opened), utc_ms(closed)
+                value = Calendar(start, end + 2 * 60 * M, (Session(start, end + 60 * M, "continuous"),),
+                                 {"D1": 17 * 3600}, {"D1": "America/New_York"})
+                self.assertEqual(value.closed_slots("D1", end - 1, 1), ())
+                slot, = value.closed_slots("D1", end, 1)
+                self.assertEqual((slot.open_ms, slot.close_ms), (start, end))
+
+    def test_local_h4_alignment_tracks_the_broker_winter_shift(self):
+        stamps = [utc_ms(value) for value in ("2026-10-30T13:00:00Z", "2026-10-30T21:00:00Z",
+                                              "2026-11-01T22:00:00Z", "2026-11-02T06:00:00Z")]
+        first, last, reopen, cutoff = stamps
+        value = Calendar(first, cutoff + M,
+                         (Session(first, last, "summer"), Session(reopen, cutoff + M, "winter")),
+                         {"H4": 3600}, {"H4": "America/New_York"})
+        slots = value.closed_slots("H4", cutoff, 4)
+        self.assertEqual([slot.open_ms for slot in slots], [first, first + 240 * M, reopen, reopen + 240 * M])
+
 
 class GateTests(TestCase):
     def setUp(self):
@@ -239,7 +286,70 @@ class GateTests(TestCase):
             results = self.gate(ledger, selected).poll()
         self.assertEqual([result.status for result in results],
                          [Status.STALE_QUOTE, Status.VALID, Status.VALID, Status.WAITING_FOR_CANDLE])
-        self.assertEqual(self.analyze.call_count, 2)
+        self.assertEqual(self.analyze.call_count, 3)
+        self.assertEqual(self.logs[0]["bias_diagnostic"], {"bias_v2": "BULLISH"})
+        self.assertTrue(self.logs[0]["quote_stale"])
+        self.assertNotIn("bias_diagnostic", self.logs[-1])
+
+    def test_stale_quote_analysis_survives_quote_refresh_and_restart(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'claims.sqlite3'
+            with closing(ScanLedger(path)) as ledger:
+                gate = self.gate(ledger)
+                self.feed.read.return_value = {EUR: self.payload([item()], quote_ms=self.now - 5001)}
+                self.assertEqual(gate.poll()[0].status, Status.STALE_QUOTE)
+                self.assertEqual(self.logs[-1]["bias_diagnostic"], {"bias_v2": "BULLISH"})
+                self.assertTrue(self.logs[-1]["quote_stale"])
+                self.assertEqual(gate.preflight(EUR, BASE - 5 * M).status, Status.STALE_QUOTE)
+                self.step(2)
+                self.feed.read.return_value = {EUR: self.payload([item()])}
+                self.assertTrue(gate.poll()[0].valid)
+                self.assertTrue(gate.preflight(EUR, BASE - 5 * M).valid)
+                self.assertEqual(self.logs[-1]["bias_diagnostic"], {"bias_v2": "BULLISH"})
+                self.assertFalse(self.logs[-1]["quote_stale"])
+            with closing(ScanLedger(path)) as restarted:
+                self.feed.read.return_value = {EUR: self.payload([item()], quote_ms=self.now - 5001)}
+                self.assertEqual(self.gate(restarted).poll()[0].status, Status.STALE_QUOTE)
+                self.assertEqual(self.logs[-1]["bias_diagnostic"], {"bias_v2": "BULLISH"})
+                self.analyze.assert_called_once()
+
+    def test_old_analysis_is_hidden_if_completed_candle_input_is_revised(self):
+        with closing(ScanLedger(':memory:')) as ledger:
+            gate = self.gate(ledger)
+            self.feed.read.return_value = {EUR: self.payload([item()])}
+            self.assertTrue(gate.poll()[0].valid)
+            self.step(2)
+            self.feed.read.return_value = {EUR: self.payload([item(close=1.015)], quote_ms=self.now - 5001)}
+            self.assertEqual(gate.poll()[0].status, Status.STALE_QUOTE)
+            self.assertNotIn("bias_diagnostic", self.logs[-1])
+            self.assertEqual(self.logs[-1]["candle_analysis_status"], "REVISED_INPUT")
+            self.analyze.assert_called_once()
+
+    def test_quote_age_boundary_preserves_candle_diagnostics_on_every_timeframe(self):
+        for timeframe, minutes in (("M5", 5), ("M15", 15), ("H1", 60)):
+            with self.subTest(timeframe=timeframe), closing(ScanLedger(':memory:')) as ledger:
+                self.analyze.reset_mock()
+                series = Series("EURUSD", timeframe)
+                gate = self.gate(ledger, (series,))
+                closed = item(BASE - minutes * M)
+                limit = DEFAULTS[timeframe].scan_quote_age_s * 1000
+                self.feed.read.return_value = {series: self.payload([closed], quote_ms=self.now - limit)}
+                self.assertTrue(gate.poll()[0].valid)
+                self.step(DEFAULTS[timeframe].retry_s)
+                self.feed.read.return_value = {series: self.payload([closed], quote_ms=self.now - limit - 1)}
+                self.assertEqual(gate.poll()[0].status, Status.STALE_QUOTE)
+                self.assertEqual(self.logs[-1]["candle_analysis_status"], "AVAILABLE")
+                self.assertTrue(self.logs[-1]["quote_stale"])
+                self.analyze.assert_called_once()
+
+    def test_stale_quote_never_admits_missing_or_invalid_candle_history(self):
+        for bars, expected in (([], Status.WAITING_FOR_CANDLE),
+                               ([item(close=2)], Status.INVALID_MARKET_DATA)):
+            with self.subTest(status=expected), closing(ScanLedger(':memory:')) as ledger:
+                self.feed.read.return_value = {EUR: self.payload(bars, quote_ms=self.now - 5001)}
+                self.assertEqual(self.gate(ledger).poll()[0].status, expected)
+                self.assertNotIn("bias_diagnostic", self.logs[-1])
+        self.analyze.assert_not_called()
 
     def test_quote_becomes_stale_during_analysis_and_fresh_quote_recovers(self):
         original_quote = self.now
@@ -310,3 +420,15 @@ class TransportTests(TestCase):
         payload = json.loads(result.stdout)
         self.assertTrue(payload['complete'])
         self.assertEqual(list(payload['series'][0]['candles']), ['M15', 'H1', 'H4', 'D1'])
+
+    def test_symbol_schedule_retains_partial_holidays(self):
+        command = ['node', 'scripts/ctrader_feed.mjs', '--demo', '--symbol-schedule', '--symbol', 'EURUSD']
+        result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=True, timeout=15)
+        payload = json.loads(result.stdout)
+        self.assertEqual(payload['broker'], 'Test Broker')
+        self.assertEqual(payload['environment'], 'demo')
+        symbol = payload['symbols'][0]
+        self.assertEqual(symbol['scheduleTimeZone'], 'America/New_York')
+        self.assertEqual(symbol['schedule'], [{'startSecond': 61200, 'endSecond': 489600}])
+        self.assertEqual(symbol['holiday'][0]['startSecond'], 64800)
+        self.assertEqual(symbol['holiday'][0]['endSecond'], 86400)

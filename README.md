@@ -54,12 +54,34 @@ node scripts/ctrader_feed.mjs
 ```
 
 The second command captures a timestamped bid/ask pair and recent M15, H1, H4,
-and D1 candles with tick volume for EURUSD and XAUUSD. Use repeatable
+and D1 candles with tick volume for EURUSD, XAUUSD, BTCUSD and SPX500. Use repeatable
 `--symbol NAME` options for broker-specific names and `--bars 1..20` to change
 the history count per timeframe. The snapshot uses nominal candle durations
 to exclude forming bars. Its completeness flag describes which inputs
 arrived. Quote freshness, broker session coverage, rollover and reconnect
 behavior still need live validation before scanner use.
+
+Use the schedule mode to read the account's current weekly symbol sessions,
+time zones and any holiday entries. Verify dated historical exceptions and the
+candle grid before using the metadata as a validator calendar.
+
+```sh
+node scripts/ctrader_feed.mjs --demo --symbol-schedule
+```
+
+## H1 candidate monitoring
+
+The [candidate watcher](docs/validation/2026-12-19/live-workflow-pilot.md)
+accepts EURUSD, XAUUSD, BTCUSD and SPX500. Use these keys in both setup and
+calendar files. On demo, the feed resolves SPX500 to US 500 if the exact
+symbol is absent. Check live account names separately.
+
+Run one watcher per reviewed setup with its own pullback origin, direction,
+session and verified broker calendar. Keep the H4 and D1 limits specific to
+the feed. A qualifying signal schedules local review notifications through
+`python manage.py publish_setup_notifications --watch`. Watchers stop when
+the setup is consumed or invalidated. Registering an instrument alone does
+not start a watcher or authorize a trade.
 
 ## Validate cTrader data before analysis
 
@@ -77,11 +99,28 @@ python -m scripts.validate_ctrader_feed --calendar /path/to/broker-calendar.json
 Omit `--watch` for a single check. Keep the same state file for retries and
 local restarts. To recheck a reviewed manual entry, use one symbol, one
 timeframe, and `--entry-preflight REVIEWED_CANDLE_OPEN` with the reviewed
-candle's ISO timestamp. The result covers market data eligibility. Keep the
+candle's ISO timestamp. Add `--spread-history quotes.json` with matched historical
+quotes. Missing history now blocks preflight. Check `preflight_passed` separately
+from feed status. See the [spread schema and replay commands](docs/validation/2026-12-17/scanner.md). Keep the
 existing human review, news, risk, and manual order steps.
 
 See the [validation configuration and verification](docs/validation/2026-12-01/deterministic-market-validation.md)
 for calendar format, limits, audit records and test coverage.
+
+## Deterministic demo trade risk
+
+Run the synthetic EURUSD example at the exact three-second quote age boundary.
+
+```sh
+.venv/bin/python manage.py check_demo_risk scripts/test_fixtures/demo-risk.json \
+  --limits config/demo/risk-limits.example.json --now-ms 1800000003000
+```
+
+Expect PASS, 0.19 lots and 39.52 USD estimated loss against a 40 USD budget.
+Advance the cutoff by one millisecond for BLOCK, quote_age and zero lots.
+Check the JSON status even when the command exits successfully.
+See [inputs and demo entry checks](config/demo/trade-risk.md) before using
+a broker snapshot. A risk pass alone never authorizes entry.
 
 ## Backfilling candles from a CSV
 

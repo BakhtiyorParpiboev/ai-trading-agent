@@ -1,0 +1,11 @@
+{
+  "risk_bps": {"H1": 40, "M15": 20},
+  "max_total_risk_bps": 100,
+  "max_symbol_risk_bps": 50,
+  "max_positions": 4,
+  "max_gross_multiple": "5",
+  "max_spread_ticks": {"EURUSD": 20, "XAUUSD": 50, "BTCUSD": 2000, "SPX500": 100},
+  "max_quote_age_ms": 3000,
+  "max_conversion_age_ms": 3000,
+  "max_account_age_ms": 15000
+}

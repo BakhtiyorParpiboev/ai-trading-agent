@@ -1,0 +1,10 @@
+[Unit]
+Description=Check H1 and M15 closes and Telegram reminders every five minutes
+
+[Timer]
+OnCalendar=*-*-* *:00/5:10 UTC
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
