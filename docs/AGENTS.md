@@ -1,6 +1,6 @@
 # Agent handoff
 
-Start here when resuming **Validate feed quality and freshness**. These files track the engineering handoff; the parent task is in Notion.
+Start here. These files track the engineering handoff; the parent task is in Notion.
 
 - [Upcoming tasks](upcoming-tasks.md): what to do next and how to verify it.
 - [Issues and human review](review-required.md): blockers, missing evidence, and decisions that need a person.
@@ -13,3 +13,8 @@ Read the three logs before starting. Use a stable task ID across them. At the en
 Keep detailed reports and artifacts in [validation/](validation/) and link to them instead of copying them into the logs. For verification, record the command or scenario, the result, and whether the evidence used synthetic, replay, or live data. A passing synthetic test does not establish live feed health.
 
 Use the [existing feed decision](research/mvp-feed-evaluation.md) as the baseline. Do not assume a live feed is active or treat manual chart evidence as an automated feed. For this phase, scanning must stay blocked when required data is unusable, including after restart until the required data passes validation.
+****
+
+## Development coordination
+
+Follow the [repository orchestration rules](../AGENTS.md) and [specialist guide](agents/README.md). The main agent owns the handoff logs for delegated work.

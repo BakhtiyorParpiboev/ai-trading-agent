@@ -44,6 +44,7 @@
 | 2026-12-19 | FQ-V2-06 | Unified the next-close deadline across review, candidate preflight, development replay and notification publication. | [Review lifetime verification](validation/2026-12-19/setup-review-lifetime.md). All 122 PostgreSQL tests passed. Deployed verification remains open. |
 | 2026-12-19 | FQ-V2-07 | Valid completed candles remain available for analysis with a stale quote. The diagnostic survives quote recovery and restart, while entry remains subject to fresh quotes and signal expiry. | [Controlled-clock regression and preflight tests](validation/2026-12-19/fq-v2-07-stale-quote.md). Deployed verification remains open. |
 | 2026-12-19 | FQ-V2-02, FQ-V2-08 (demo readiness) | Tested real H4/D1 history depth and calendar freshness, added timezone alignment, and fixed the previous-session context check. | [Demo depth, grace and volume evidence](validation/2026-12-19/htf-demo-readiness.md). Live FX/Gold close-to-API measurements remain open. |
+| 2026-12-23 | MA-01 | Configured five development profiles. Verified concurrent Markdown fallback and, in a follow-up session, native named dispatch for scanner, data integration and quantitative research. | [Dispatch evidence, limits and 45 offline checks](validation/2026-12-23/multi-agent.md#named-profile-dispatch) |
 
 For each completed task, record its ID and date, what changed, how it was verified, and a link to the evidence. If any part remains unverified, track it separately in [Upcoming tasks](upcoming-tasks.md) or [Issues and human review](review-required.md).
 

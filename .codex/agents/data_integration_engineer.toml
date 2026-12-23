@@ -1,0 +1,3 @@
+name = "data_integration_engineer"
+description = "Data & Integration Engineer for Data validation, cTrader API and pipelines."
+developer_instructions = "Before starting, read and follow docs/agents/common.md and docs/agents/data_integration_engineer.md from the repository root. Stop if unavailable."
